@@ -1,0 +1,25 @@
+{
+  "name": "Türker Kıvılcım",
+  "email": "kivturker@gmail.com",
+  "github": "https://github.com/turkerkiv",
+  "linkedin": "https://linkedin.com/in/turkerkiv",
+  "cv": "Turker_Kivilcim_Ozgecmis_TR.pdf",
+  "tr": {
+    "role": "Full-Stack Developer & AI Engineer · Bilgisayar Mühendisliği, Erciyes Üniversitesi",
+    "location": "Kayseri, Türkiye",
+    "about": [
+      "Sistemlerin yalnızca arayüzünü değil, altındaki çalışma mantığını anlamaya odaklanan bir Bilgisayar Mühendisliği son sınıf öğrencisiyim. .NET, Python ve Go ekosisteminde ölçeklenebilir backend servisleri, React tabanlı arayüzler ve gerçek zamanlı yapay zeka hatları geliştiriyorum.",
+      "Şu anda Erciyes Üniversitesi Bilgi İşlem Daire Başkanlığı bünyesinde canlıda çalışan kampüs görüntü işleme ve yayın sistemini geliştiriyor; bunun yanında C ve Linux üzerinde düşük seviyeli sistem programlama pratikleri yapıyorum."
+    ],
+    "contact": "Backend mühendisliği, yapay zeka sistemleri veya teknik iş birlikleri için e-posta üzerinden doğrudan ulaşabilirsiniz. Hibrit ve uzaktan çalışma modellerine, staj/part-time ve mezuniyet sonrası tam zamanlı pozisyonlara açığım."
+  },
+  "en": {
+    "role": "Full-Stack Developer & AI Engineer · Computer Engineering, Erciyes University",
+    "location": "Kayseri, Turkey",
+    "about": [
+      "I am a senior Computer Engineering student focused on understanding how systems work beneath their abstractions. I build scalable backend services in .NET, Python, and Go, React interfaces, and real-time AI pipelines.",
+      "Currently, I maintain and evolve a production computer vision and live streaming system at Erciyes University's IT Directorate, alongside ongoing systems programming practice in C and Linux."
+    ],
+    "contact": "Feel free to reach out via email for backend engineering, AI systems, or technical collaborations. Open to remote/hybrid internships, part-time roles, and post-graduation full-time opportunities."
+  }
+}

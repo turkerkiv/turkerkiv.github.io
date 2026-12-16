@@ -1,189 +1,356 @@
 [
   {
     "id": "kampus-giris-sayim",
-    "title": "Kampüs Giriş Sayım & Canlı İzleme Sistemi",
-    "category": "Canlı Sistem / Görüntü İşleme",
-    "badge": "Canlıda Aktif · Erciyes Üniversitesi",
-    "featured": true,
-    "short": "Kampüs nizamiyelerindeki kamera akışlarından araç ve kişi girişlerini sayan, web panelinde istatistiklerini sunan ve WebSocket ile anlık yayınlayan uçtan uca görüntü işleme sistemi.",
-    "problem_statement": "Erciyes Üniversitesi'nin birden fazla ana nizamiyesinden gün içinde binlerce araç ve yaya geçişi gerçekleşmektedir. Manuel sayım veya harici sensör altyapıları yüksek maliyet ve bakım gerektiriyordu. Güvenlik ve idari birimlerin nizamiyelerdeki yoğunluğu gerçek zamanlı takip edebileceği, geriye dönük istatistiki raporlar alabileceği ve seçilen kameranın işlenmiş yapay zeka akışını düşük gecikmeyle web üzerinden izleyebileceği merkezi bir sisteme ihtiyaç duyuldu.",
-    "architecture_overview": "Sistem mimarisi 4 temel katmandan oluşmaktadır: 1) Kamera Veri Toplama Katmanı (Nizamiyelerdeki IP güvenlik kameralarından RTSP üzerinden yüksek çözünürlüklü video akışları alınır), 2) Yapay Zeka & Nesne Takip Motoru (Python, OpenCV, YOLO modelleri ve ByteTrack takip algoritması ile araç ve kişi ayrımı yapılarak sanal giriş çizgilerini geçen nesneler tekil ID ile sayılır), 3) Web & İstatistik Sunucusu (Django REST Framework tabanlı backend, sayım verilerini zaman damgalı olarak PostgreSQL veritabanına yazar; Redis/Channels üzerinden WebSocket yayınını yönetir), 4) Dağıtım & Altyapı (Linux sanal sunucu üzerinde Nginx ters vekili, Gunicorn ve Daphne asenkron sunucuları ile canlıya alındı).",
-    "key_contributions": [
-      "Sistemin veri toplama, yapay zeka motoru, web paneli ve sunucu altyapısını sıfırdan kurdum.",
-      "Kayseri iklimi ve farklı ışık koşulları (gece, yağmur, kar, yoğun sis) için özel kampus video veri seti topladım, temizledim ve etiketleme düzeltmelerini tamamladım.",
-      "YOLO modellerini (v8 ve v11 varyantları) aynı veri seti üzerinde hassasiyet (mAP), çıkarım hızı (FPS) ve donanım tüketimi kriterleriyle defalarca eğitip kıyasladım.",
-      "Tekrarlayan sayımları engellemek ve araçların birbirini perdelediği anlarda takibi kaybetmemek için ByteTrack nesne takip algoritmasını optimize ettim.",
-      "Django ile modern bir yönetim ve istatistik paneli kodladım. İdari birimler için saatlik, günlük ve haftalık geçiş grafiklerini hazırladım.",
-      "Seçilen kameranın yapay zeka tarafından çizilmiş bounding-box ve sayım çizgisi içeren çıktısını WebSocket üzerinden düşük gecikmeyle tarayıcıya aktaran yayın hattını kurdum.",
-      "Üniversite bilgi işlem ağ ekibi ve güvenlik birimleriyle koordine olarak kamera IP routing, domain tanımlama, Nginx SSL yapılandırması ve Linux sanal sunucu kurulumunu tamamlayarak projeyi canlıya aldım."
-    ],
-    "challenges_and_solutions": "Ana teknik zorluk, yüksek çözünürlüklü çoklu RTSP akışlarının sunucu GPU/CPU kaynaklarını aşırı tüketmesi ve WebSocket video yayınında yaşanan gecikmeydi. Bu durum, video karelerinin çözünürlüklerini çıkarım motoruna girmeden önce dinamik ölçeklendirerek, çıkarım işlemlerini ana web sunucusundan izole çalışan asenkron bir worker mimarisine alarak ve WebSocket üzerinde JPEG/WebP sıkıştırma uygulayarak aşıldı. Bu sayede gecikme 250ms altına indirildi.",
-    "results_impact": "Sistem Erciyes Üniversitesi Bilgi İşlem Daire Başkanlığı bünyesinde canlıya alınarak resmi kullanıma girdi. Nizamiyelerdeki geçişler 7/24 otomatik olarak sayılmakta, yoğunluk saatleri raporlanmakta ve sistem canlıda aktif olarak geliştirilmeye devam etmektedir.",
-    "stack": [
-      "Python",
-      "YOLO (v8 / v11)",
-      "OpenCV",
-      "ByteTrack",
-      "Django",
-      "Django Channels / WebSocket",
-      "Redis",
-      "PostgreSQL",
-      "Nginx",
-      "Linux VM",
-      "RTSP Streaming"
-    ],
+    "year": "2025–2026",
+    "categoryKey": "ai",
+    "stack": ["Python", "YOLOv8/v11", "OpenCV", "ByteTrack", "Django", "Django Channels", "WebSocket", "Redis", "PostgreSQL", "Nginx", "Linux VM"],
     "github": "",
-    "demo": ""
+    "demo": "",
+    "tr": {
+      "title": "Kampüs Giriş Sayım & Canlı İzleme Sistemi",
+      "category": "Görüntü İşleme · Canlı Sistem",
+      "role": "Full-stack AI Engineer",
+      "context": "Erciyes Üniversitesi Bilgi İşlem Daire Başkanlığı (Canlıda Aktif)",
+      "summary": "Kampüs nizamiyelerindeki IP kameralardan araç ve yaya geçişlerini gerçek zamanlı sayan, istatistik paneli ve 250ms altı WebSocket yayını sunan uçtan uca sistem.",
+      "problem": "Erciyes Üniversitesi'nin birden fazla ana nizamiyesinden gün içinde binlerce araç ve yaya geçişi gerçekleşiyor. Manuel sayım veya harici fiziksel sensör altyapıları yüksek kurulum ve bakım maliyeti oluşturuyordu. Güvenlik ve idari birimlerin giriş yoğunluğunu anlık izleyebileceği, geçmişe dönük rapor alabileceği ve seçilen kameranın işlenmiş yapay zeka akışını düşük gecikmeyle tarayıcıdan görebileceği merkezi bir sisteme ihtiyaç vardı.",
+      "architecture": [
+        "Kamera Veri Toplama Katmanı: Nizamiyelerdeki IP güvenlik kameralarından RTSP üzerinden yüksek çözünürlüklü video akışları alınır.",
+        "Yapay Zeka & Takip Motoru: Python, OpenCV, özel eğitilmiş YOLO modelleri ve ByteTrack algoritması ile araç/yaya tespiti yapılarak sanal geçiş çizgilerini aşan nesneler tekil takip kimlikleriyle sayılır.",
+        "Web & Yayın Sunucusu: Django REST Framework backend sayım kayıtlarını zaman damgalı olarak PostgreSQL'e yazar; Redis ve Django Channels üzerinden işlenmiş kareler WebSocket ile tarayıcıya aktarılır.",
+        "Altyapı & Canlıya Alım: Linux sanal sunucu üzerinde Nginx ters vekili, Gunicorn ve Daphne asenkron sunucuları ile kurum ağı ve domain yapılandırması altında canlıya alındı."
+      ],
+      "contributions": [
+        "Veri toplama, model eğitimi, backend/frontend paneli ve sunucu kurulumunu uçtan uca sıfırdan inşa ettim.",
+        "Kayseri iklimi ve zorlu ışık koşulları (gece, yağmur, kar, sis) için kampüs kameralarından özel veri seti oluşturup temizledim.",
+        "YOLOv8 ve YOLOv11 varyantlarını aynı veri setinde mAP, çıkarım hızı (FPS) ve kaynak tüketimi ekseninde karşılaştırdım.",
+        "Araçların birbirini perdelediği anlarda çift sayımı önlemek için ByteTrack eşik ve izleme parametrelerini optimize ettim.",
+        "İdari birimler için saatlik, günlük ve haftalık yoğunluk grafikleri sunan Django yönetim panelini ve düşük gecikmeli WebSocket yayın hattını kodladım.",
+        "Ağ ve güvenlik ekipleriyle koordine olarak kamera IP yönlendirmesi, SSL, Nginx ve Linux sunucu yapılandırmasını tamamlayıp sistemi canlıya aldım."
+      ],
+      "challenges": "Yüksek çözünürlüklü çoklu RTSP akışları sunucu CPU/GPU kaynaklarını hızla tüketiyor ve WebSocket yayınında belirgin gecikme oluşturuyordu. Video kareleri çıkarım öncesi dinamik olarak ölçeklendirilerek, model çıkarımı ana web sunucusundan izole asenkron worker süreçlerine taşınarak ve akış karelerinde uyarlanabilir JPEG/WebP sıkıştırma uygulanarak uçtan uca gecikme 250ms altına indirildi.",
+      "results": "Sistem Erciyes Üniversitesi Bilgi İşlem Daire Başkanlığı bünyesinde resmi olarak canlıya alındı. Nizamiye geçişleri 7/24 otomatik olarak sayılıyor, yoğunluk saatleri raporlanıyor ve platform aktif olarak geliştirilmeye devam ediyor."
+    },
+    "en": {
+      "title": "Campus Gate Counting & Live Vision Platform",
+      "category": "Computer Vision · Production",
+      "role": "Full-stack AI Engineer",
+      "context": "Erciyes University IT Directorate (In Production)",
+      "summary": "End-to-end computer vision platform counting vehicles and pedestrians from campus IP camera streams with an analytics dashboard and sub-250ms WebSocket inference playback.",
+      "problem": "Thousands of vehicles and pedestrians pass through Erciyes University's main gates daily. Manual counting and dedicated hardware sensors carried high installation and maintenance costs. Administrative and security units needed a central system to monitor real-time traffic, review historical analytics, and inspect live AI-annotated camera streams directly in a web browser.",
+      "architecture": [
+        "Ingestion Layer: Captures high-resolution RTSP video feeds from campus gate IP security cameras.",
+        "Inference & Tracking Engine: Runs custom-trained YOLO models with OpenCV and ByteTrack to classify vehicles/pedestrians and count unique IDs crossing virtual gate lines.",
+        "Web & Streaming Backend: Django REST Framework persists timestamped counts into PostgreSQL, while Redis and Django Channels push annotated frames over WebSocket.",
+        "Deployment & Infrastructure: Deployed on a Linux VM behind Nginx reverse proxy using Gunicorn and Daphne, integrated with campus camera VLANs and SSL."
+      ],
+      "contributions": [
+        "Built the full lifecycle from scratch: dataset curation, model training, web dashboard, WebSocket pipeline, and server deployment.",
+        "Collected and cleaned a domain-specific campus dataset covering Kayseri weather and lighting conditions (night, rain, snow, fog).",
+        "Benchmarked YOLOv8 and YOLOv11 variants across mAP accuracy, FPS throughput, and hardware footprint.",
+        "Tuned ByteTrack association thresholds to prevent duplicate counts during partial occlusions.",
+        "Implemented hourly, daily, and weekly analytics dashboards in Django alongside low-latency live bounding-box streaming.",
+        "Coordinated with network and security teams on camera IP routing, domain configuration, Nginx SSL, and production rollout."
+      ],
+      "challenges": "Concurrent high-resolution RTSP streams saturated CPU/GPU capacity and introduced visible WebSocket stream lag. Isolating inference into asynchronous worker processes separate from the web server, dynamically downscaling frames prior to inference, and applying adaptive JPEG/WebP compression brought end-to-end latency under 250ms.",
+      "results": "Officially deployed into production at Erciyes University IT Directorate, automatically tracking gate throughput 24/7 and supporting ongoing feature expansion."
+    }
   },
   {
     "id": "turkce-konusma-tanima-tubitak",
-    "title": "Düşük Güç Tüketimli Türkçe Konuşma Tanıma (TÜBİTAK 2209-A)",
-    "category": "TÜBİTAK Ar-Ge / Akustik Modelleme",
-    "badge": "TÜBİTAK Onaylı Sonuç Raporu · Proje Yürütücüsü",
-    "featured": true,
-    "short": "Gömülü ve kısıtlı kaynaklı sınır sistemlerde çalışabilen, Kaldi ASR Toolkit ve hibrit akustik modellerle Türkçe ses tanıma mimarisi.",
-    "problem_statement": "Güncel derin öğrenme tabanlı konuşma tanıma (ASR) modelleri (Whisper, Conformer vb.) devasa parametre sayıları ve yüksek bellek/işlemci gereksinimleri sebebiyle Raspberry Pi, gömülü SoC kartları veya düşük güç tüketimli sınır cihazlarda gerçek zamanlı çalışamamaktadır. İnternet bağlantısına ihtiyaç duymayan, yerel olarak çalışan ve düşük enerji harcayan gömülü sistemler için optimize edilmiş bir Türkçe ASR mimarisine ihtiyaç vardı.",
-    "architecture_overview": "Proje, endüstri standardı Kaldi Speech Recognition Toolkit üzerinde inşa edildi. 1) Ses Önişleme & Akustik Öznitelik Çıkarma: Ham ses dalga formları 16kHz örnekleme hızına standardize edildi ve MFCC (Mel-Frequency Cepstral Coefficients) öznitelik vektörleri çıkarıldı. 2) Akustik Modelleme: Monophone, Triphone (tri1, tri2, tri3) ve LDA-MLLT (Linear Discriminant Analysis - Maximum Likelihood Linear Transformation) ile SAT (Speaker Adaptive Training) tabanlı GMM-HMM hibrit modelleri eğitildi. 3) Dil Modelleme & Sözlük: Türkçe fonetik sözlük (lexicon) oluşturuldu ve N-gram (SRILM) tabanlı dil modeli HCLG çözme grafiğine (decoding graph) entegre edildi.",
-    "key_contributions": [
-      "2024/1 dönemi TÜBİTAK 2209-A programı kapsamında araştırma projesinin yürütücülüğünü üstlendim.",
-      "İlk aşamalarda hmmlearn gibi saf Python kütüphaneleriyle deneyler yaptım; ölçeklenebilirlik, bellek yönetimi ve kararlılık sınırlarını gözlemleyerek projeyi C++ tabanlı Kaldi altyapısına taşıdım.",
-      "Türkçe ses veri kümeleri üzerinde veri temizleme, segmentasyon, gürültü filtreleme ve transkripsiyon hizalama (alignment) aşamalarını yönettim.",
-      "GMM-HMM akustik modelleri için farklı durum (HMM states) ve karışım (Gaussian mixtures) sayılarını test ederek düşük güç tüketimli donanımlar için en uygun hiperparametre setini tespit ettim.",
-      "Akademik danışmanım Ar. Gör. Mehmet Elmacı ve proje ortaklarımla birlikte 1 yıllık Ar-Ge sürecini tamamladım, teknik sonuç raporunu hazırladım ve TÜBİTAK'tan başarı onayını aldım."
-    ],
-    "challenges_and_solutions": "Türkçe'nin eklemeli (sondan eklemeli) dil yapısı sebebiyle kelime haznesi (vocabulary) çok hızlı genişlemekte ve 'Out-of-Vocabulary' (OOV) oranı artmaktaydı. Ayrıca saf Python kütüphaneleri bellek sızıntısına ve yetersiz çıkarım hızına yol açıyordu. Kaldi'nin FST (Finite State Transducer) tabanlı arama grafiği optimizasyonu ve morfolojik tabanlı sözlük tasarımı ile WER (Word Error Rate) belirgin şekilde düşürüldü ve gömülü ortamlarda kararlı çıkarım sağlandı.",
-    "results_impact": "Projenin tüm çıktıları ve sonuç raporu TÜBİTAK tarafından incelenerek başarıyla kabul edildi. Düşük kaynaklı donanımlarda yerel olarak çalışan optimize edilmiş bir Türkçe akustik model hattı elde edildi.",
-    "stack": [
-      "Kaldi ASR Toolkit",
-      "Python",
-      "C++",
-      "GMM-HMM",
-      "N-gram / SRILM",
-      "MFCC Öznitelik Çıkarımı",
-      "hmmlearn",
-      "Linux / Bash Scripting",
-      "Akustik Modelleme"
-    ],
+    "year": "2024–2025",
+    "categoryKey": "ai",
+    "stack": ["Kaldi ASR", "Python", "C++", "GMM-HMM", "MFCC", "SRILM / N-gram", "Linux", "Bash"],
     "github": "",
-    "demo": ""
+    "demo": "",
+    "tr": {
+      "title": "Düşük Güç Tüketimli Türkçe Konuşma Tanıma",
+      "category": "Akustik Modelleme · TÜBİTAK 2209-A",
+      "role": "Proje Yürütücüsü",
+      "context": "TÜBİTAK 2209-A Üniversite Öğrencileri Araştırma Projesi (Onaylı)",
+      "summary": "Gömülü ve kısıtlı kaynaklı donanımlarda çevrimdışı çalışabilen, Kaldi ASR ve hibrit GMM-HMM akustik modelleriyle geliştirilmiş Türkçe konuşma tanıma hattı.",
+      "problem": "Modern derin öğrenme tabanlı konuşma tanıma modelleri (Whisper, Conformer vb.) yüksek parametre sayısı ve bellek gereksinimleri nedeniyle düşük güç tüketimli gömülü cihazlarda gerçek zamanlı çalışmakta zorlanıyor. İnternet bağlantısı olmadan, sınırlı donanım kaynaklarıyla yerel çalışabilen optimize bir Türkçe ASR mimarisi hedeflendi.",
+      "architecture": [
+        "Ses Önişleme & Öznitelik Çıkarımı: Ham ses kayıtları 16kHz örnekleme hızına standartlaştırıldı ve MFCC (Mel-Frequency Cepstral Coefficients) vektörleri çıkarıldı.",
+        "Akustik Modelleme: Endüstri standardı Kaldi üzerinde Monophone, Triphone (tri1–tri3) ve LDA-MLLT + SAT tabanlı GMM-HMM hibrit modelleri kademeli olarak eğitildi.",
+        "Dil Modelleme & Çözümleme: Türkçe fonetik sözlük (lexicon) ve SRILM tabanlı N-gram dil modeli birleştirilerek HCLG sonlu durum dönüştürücü (FST) çözümleme grafiği oluşturuldu."
+      ],
+      "contributions": [
+        "2024/1 dönemi TÜBİTAK 2209-A araştırma projesinin yürütücülüğünü üstlendim.",
+        "İlk deneylerde saf Python (hmmlearn) ile bellek ve ölçeklenebilirlik sınırlarını ölçerek mimariyi C++ tabanlı Kaldi altyapısına taşıdım.",
+        "Türkçe ses veri kümelerinde temizleme, segmentasyon, gürültü filtreleme ve transkripsiyon hizalama (forced alignment) süreçlerini yönettim.",
+        "Farklı HMM durum sayısı ve Gaussian karışım kombinasyonlarını test ederek düşük güç hedeflerine en uygun hiperparametre setini belirledim.",
+        "1 yıllık Ar-Ge sürecini tamamlayıp teknik sonuç raporunu hazırlayarak TÜBİTAK başarı onayını aldım."
+      ],
+      "challenges": "Türkçenin sondan eklemeli yapısı sözlük boyutunu hızla büyüterek kelime dışı (OOV) hata oranını artırıyordu; ayrıca erken Python prototipleri bellek sızıntısına yol açıyordu. Kaldi'nin FST tabanlı arama grafiği optimizasyonları ve morfoloji farkındalıklı sözlük tasarımı ile kelime hata oranı (WER) düşürüldü ve kısıtlı bellekte kararlı çıkarım sağlandı.",
+      "results": "Projenin tüm çıktıları ve sonuç raporu TÜBİTAK BİDEB tarafından incelenerek başarıyla onaylandı; düşük kaynaklı sistemler için yerel çalışan Türkçe akustik model hattı ortaya kondu."
+    },
+    "en": {
+      "title": "Low-Power Turkish Speech Recognition",
+      "category": "Acoustic Modeling · TÜBİTAK 2209-A",
+      "role": "Principal Investigator",
+      "context": "TÜBİTAK 2209-A Undergraduate Research Grant (Approved)",
+      "summary": "Offline Turkish ASR pipeline engineered with Kaldi and hybrid GMM-HMM acoustic models for resource-constrained edge hardware.",
+      "problem": "Modern neural ASR models (such as Whisper or Conformer) require substantial memory and compute, making real-time inference impractical on low-power embedded boards. This research targeted an offline, resource-efficient Turkish speech recognition pipeline capable of running locally without cloud connectivity.",
+      "architecture": [
+        "Audio Front-End: Standardized raw audio corpora to 16kHz and extracted MFCC (Mel-Frequency Cepstral Coefficients) feature frames.",
+        "Acoustic Modeling: Trained progressive Monophone, Triphone (tri1–tri3), and LDA-MLLT + SAT GMM-HMM hybrid acoustic models inside Kaldi.",
+        "Language Modeling & Decoding: Combined a Turkish phonetic lexicon with an SRILM N-gram language model compiled into an HCLG Finite State Transducer (FST) decoding graph."
+      ],
+      "contributions": [
+        "Led the 2024/1 TÜBİTAK 2209-A research project as Principal Investigator.",
+        "Benchmarked pure-Python (hmmlearn) baselines first, identified memory and scaling bottlenecks, and migrated the pipeline to C++-backed Kaldi.",
+        "Managed corpus cleaning, segmentation, noise filtering, and forced transcription alignment on Turkish speech datasets.",
+        "Swept HMM state counts and Gaussian mixture densities to balance word error rate against embedded compute budgets.",
+        "Completed the 1-year R&D cycle and authored the technical final report approved by TÜBİTAK."
+      ],
+      "challenges": "Turkish's agglutinative morphology caused rapid vocabulary growth and high out-of-vocabulary (OOV) rates, while early Python prototypes suffered memory leaks. Leveraging Kaldi's FST graph optimizations and a morphologically structured lexicon reduced WER while ensuring predictable memory usage on constrained hardware.",
+      "results": "Final technical report and deliverables were formally approved by TÜBİTAK BİDEB, producing a compact offline Turkish acoustic modeling pipeline."
+    }
   },
   {
     "id": "engelsiz-gozluk-teknofest",
-    "title": "Engelsiz Gözlük — EruAI Ada Lovelace (TEKNOFEST 2025)",
-    "category": "TEKNOFEST 2025 / Giyilebilir Yapay Zeka",
-    "badge": "Türkiye 1.si (96/100 Puan) · Takım Kaptanı",
-    "featured": true,
-    "short": "İşaret dilini yazıya, yazıyı sese ve sesi yazıya çevirerek işitme ve konuşma engelli bireyler için dil bariyerini kaldıran akıllı gözlük sistemi.",
-    "problem_statement": "İşitme ve konuşma engelli bireyler, işaret dili bilmeyen toplum kesimleriyle iletişim kurarken ciddi bir bariyerle karşılaşmaktadır. Akıllı telefon uygulamaları iki elin serbest kalmasını gerektiren işaret dili kullanımını zorlaştırmakta ve doğal yüz yüze iletişimi engellemektedir. Kullanıcının görüş alanında çalışan, elleri serbest bırakan ve iki yönlü çeviri sunan giyilebilir bir asistana ihtiyaç vardı.",
-    "architecture_overview": "Sistem giyilebilir bir akıllı gözlük çerçevesi üzerinde çalışan donanım ve yazılım bütünleşik mimarisine sahiptir: 1) Görsel Giriş & El Takibi: Geniş açılı kamera ile el-parmak eklem noktaları MediaPipe/YOLO-Pose ile çıkarılır. 2) İşaret Dili Tanıma: Zaman serisi hareketleri ve statik el şekilleri derin öğrenme sınıflandırıcıları ile analiz edilerek anlık Türkçe metne çevrilir. 3) İki Yönlü İletişim Hattı: Karşıdaki kişinin konuşması mikrofon üzerinden alınıp Speech-to-Text (STT) ile gözlük üzerindeki küçük OLED/HUD ekrana yansıtılır; engelli bireyin işaret dili girdileri ise hoparlör üzerinden Text-to-Speech (TTS) ile seslendirilir.",
-    "key_contributions": [
-      "Yapay Zeka Kulübü bünyesinde kurulan 7 kişilik EruAI - Ada Lovelace takımının kaptanlığını yürüttüm.",
-      "Projenin fikir aşamasından mimari tasarımına, donanım bileşenlerinin seçilmesinden yapay zeka modellerinin kurgulanmasına kadar tüm süreçleri koordine ettim.",
-      "İşaret dili el ve parmak hareketlerinin gerçek zamanlı tespiti için veri seti oluşturulması ve model çıkarım optimizasyonunda çalıştım.",
-      "Teknik ön değerlendirme raporunu hazırlayarak jüri değerlendirmesinde 100 üzerinden 96 puan alıp Türkiye 1.si olmamızı sağladım."
-    ],
-    "challenges_and_solutions": "Giyilebilir donanım üzerindeki batarya ve işlem gücü kısıtları sebebiyle ağır modeller çalıştırılamıyordu. Model mimarisi iki aşamaya bölündü: Ağır tensör hesaplamaları yerine önce hafif el iskeleti (21 landmark) çıkarıldı, ardından sadece iskelet koordinatları hafif bir sinir ağına verildi. Bu sayede model gecikmesi en aza indirgenerek cihaz üstünde yüksek FPS elde edildi.",
-    "results_impact": "TEKNOFEST 2025 Engelsiz Yaşam Teknolojileri kategorisinde Türkiye genelindeki tüm projeler arasında Ön Değerlendirme Raporunda 96/100 puan alarak Türkiye 1.liği derecesi kazanıldı.",
-    "stack": [
-      "Python",
-      "Computer Vision",
-      "MediaPipe / YOLO-Pose",
-      "Deep Learning",
-      "Edge AI",
-      "Speech-to-Text (STT)",
-      "Text-to-Speech (TTS)",
-      "Giyilebilir Sistem Mimarisi"
-    ],
+    "year": "2025",
+    "categoryKey": "ai",
+    "stack": ["Python", "MediaPipe", "YOLO-Pose", "Deep Learning", "Edge AI", "STT", "TTS"],
     "github": "",
-    "demo": ""
+    "demo": "",
+    "tr": {
+      "title": "Engelsiz Gözlük — EruAI Ada Lovelace",
+      "category": "Giyilebilir Yapay Zeka · TEKNOFEST 2025",
+      "role": "Takım Kaptanı & Yapay Zeka Mimarisi",
+      "context": "TEKNOFEST 2025 · Türkiye 1.liği (Ön Rapor, 96/100)",
+      "summary": "İşaret dilini yazıya/sese, konuşmayı ise gözlük ekranında yazıya çevirerek iki yönlü ve eller serbest iletişim sağlayan giyilebilir yapay zeka sistemi.",
+      "problem": "İşitme ve konuşma engelli bireylerin işaret dili bilmeyen kişilerle yüz yüze iletişim kurması önemli bir erişilebilirlik engeli oluşturuyor. Telefon uygulamaları en az bir eli meşgul ederek işaret dili kullanımını bozuyor. Kullanıcının görüş hattında çalışan, elleri tamamen serbest bırakan iki yönlü bir giyilebilir asistana ihtiyaç vardı.",
+      "architecture": [
+        "El İskeleti Çıkarımı: Geniş açılı kamera görüntüsünden ağır görüntü tensörleri yerine MediaPipe/YOLO-Pose ile 21 eklem noktası (landmark) çıkarılır.",
+        "İşaret Dili Sınıflandırma: Zaman serisi hareketleri ve el şekilleri hafif bir derin öğrenme sınıflandırıcısı ile işlenerek anlık Türkçe metne dönüştürülür.",
+        "İki Yönlü İletişim Hattı: Karşı tarafın konuşması mikrofon ve STT ile gözlük üzerindeki küçük HUD ekranına yazılır; işaret dili çıktısı hoparlör üzerinden TTS ile seslendirilir."
+      ],
+      "contributions": [
+        "Yapay Zeka Kulübü bünyesinde 7 kişilik EruAI Ada Lovelace takımının kaptanlığını yürüttüm.",
+        "Fikir aşamasından donanım seçimine, iki aşamalı model mimarisinden ekip iş bölümüne kadar tüm süreci koordine ettim.",
+        "Gerçek zamanlı işaret dili tespiti için veri seti kurgusu ve düşük gecikmeli çıkarım optimizasyonu üzerine çalıştım.",
+        "Teknik ön değerlendirme raporunu hazırlayarak jüri puanlamasında 96/100 ile Türkiye 1.si olmamızı sağladım."
+      ],
+      "challenges": "Giyilebilir donanımdaki sınırlı batarya ve işlem gücü uçtan uca ağır video sınıflandırma modellerine izin vermiyordu. Problem iki aşamaya bölünerek önce düşük maliyetli 21-nokta el iskeleti çıkarıldı, ardından yalnızca koordinat dizileri hafif bir sinir ağına verilerek cihaz üzerinde yüksek FPS elde edildi.",
+      "results": "TEKNOFEST 2025 Engelsiz Yaşam Teknolojileri kategorisinde Türkiye genelindeki tüm başvurular arasında Ön Değerlendirme Raporunda 96/100 puanla 1. sırada yer aldı."
+    },
+    "en": {
+      "title": "Accessible Glasses — EruAI Ada Lovelace",
+      "category": "Wearable Edge AI · TEKNOFEST 2025",
+      "role": "Team Captain & AI Architecture",
+      "context": "TEKNOFEST 2025 · 1st Nationwide (Preliminary Report, 96/100)",
+      "summary": "Hands-free wearable AI glasses translating sign language to speech and spoken dialogue to HUD captions for bidirectional communication.",
+      "problem": "Deaf and hard-of-hearing individuals face everyday communication barriers with non-signers, and smartphone translation apps occupy the user's hands—disrupting sign language itself. A wearable, hands-free assistant operating directly in the user's field of view was needed.",
+      "architecture": [
+        "Hand Pose Extraction: Captures wide-angle video and extracts 21 hand landmarks via MediaPipe/YOLO-Pose instead of feeding raw high-resolution tensors.",
+        "Sign Classification: Evaluates temporal landmark sequences with a lightweight neural classifier to produce real-time Turkish text.",
+        "Bidirectional I/O Pipeline: Converts incoming speech via STT onto a compact HUD display while speaking recognized signs aloud via TTS."
+      ],
+      "contributions": [
+        "Captained the 7-member EruAI Ada Lovelace team within the university AI Club.",
+        "Owned system architecture, hardware-software integration choices, and team execution roadmap.",
+        "Worked on dataset curation and low-latency edge inference optimization for sign gestures.",
+        "Authored the technical preliminary report that scored 96/100 and ranked 1st nationwide."
+      ],
+      "challenges": "Wearable power and compute budgets ruled out heavy end-to-end video transformers. Decoupling perception into lightweight 21-keypoint skeleton extraction followed by a compact sequence classifier drastically cut compute load and maintained real-time FPS.",
+      "results": "Ranked 1st nationwide (96/100) in the TEKNOFEST 2025 Accessible Living Technologies preliminary evaluation."
+    }
   },
   {
     "id": "kurumsal-sss-chatbot",
-    "title": "Kurumsal SSS Akıllı Asistanı (RAG & LoRA)",
-    "category": "Kurumsal Ar-Ge / NLP & LLM",
-    "badge": "Kurumsal Ar-Ge Prototipi",
-    "featured": false,
-    "short": "Kurum içi bilgi tabanından semantik doğrulukla yanıt üreten, RAG mimarisi ve LoRA ince ayar teknikleriyle özelleştirilmiş kurumsal chatbot prototipi.",
-    "problem_statement": "Erciyes Üniversitesi Bilgi İşlem Daire Başkanlığı'na her kayıt ve dönem başında binlerce benzer soru (şifre sıfırlama, e-posta aktivasyonu, Eduroam Wi-Fi ayarları, OBS girişleri vb.) iletilmektedir. Mevcut statik SSS sayfası kullanıcılar tarafından zor taranmakta ve destek personeline ciddi bir iş yükü oluşturmaktaydı.",
-    "architecture_overview": "Sistem RAG (Retrieval-Augmented Generation) tabanlı modern bir doğal dil işleme hattıdır: 1) Doküman İndeksleme: Üniversitenin bilgi bankası, yönergeleri ve SSS metinleri küçük anlamsal parçalara (chunks) bölündü ve embedding modelleriyle vektörleştirilerek vektör veritabanında indekslendi. 2) Semantik Getirme: Kullanıcı sorusu geldiğinde semantik benzerlik araması yapılarak en ilgili yönerge maddeleri çekilir. 3) Üretim & LoRA: Açık kaynaklı Türkçe destekli LLM modeli, kurumun resmi üslubu ve terminolojisine LoRA (Low-Rank Adaptation) yöntemiyle ince ayar (fine-tune) yapılarak cevabı üretir. 4) Kullanıcı Arayüzü: Django tabanlı hafif ve modern bir web sohbet arayüzü kurgulandı.",
-    "key_contributions": [
-      "RAG mimarisinin veri hazırlama, chunking ve retrieval hattını kurguladım.",
-      "Açık kaynaklı dil modellerinin kuruma özel üsluba adapte edilmesi için LoRA parametre optimizasyonu üzerinde araştırmalar yürüttüm.",
-      "Kullanıcıların rahatça etkileşime girebileceği modern web sohbet arayüzü prototipini geliştirdim."
-    ],
-    "challenges_and_solutions": "Klasik LLM'lerin hallucination (hayal ürünü bilgi üretme) problemi kurumsal süreçlerde kritik bir risk oluşturuyordu. Bu risk, prompt şablonuna sıkı kurallar ('Yalnızca verilen kaynak bağlamındaki doğrulanmış bilgiye dayanarak yanıt ver, kaynakta yoksa personelle iletişime geçilmesini öner') eklenerek ve retrieval benzerlik eşikleri yüksek tutularak çözüldü.",
-    "results_impact": "Kurumun destek yükünü hafifletmeye yönelik çalışan bir prototip ortaya kondu; teknik incelemelerin ardından sistemin sonraki fazları için temel oluşturuldu.",
-    "stack": [
-      "RAG (Retrieval-Augmented Generation)",
-      "LoRA (Low-Rank Adaptation)",
-      "Open Source LLMs",
-      "Vector DB / Embeddings",
-      "Python",
-      "Django",
-      "Prompt Engineering"
-    ],
+    "year": "2025",
+    "categoryKey": "ai",
+    "stack": ["Python", "RAG", "LoRA", "Open-Source LLMs", "Vector DB", "Django"],
     "github": "",
-    "demo": ""
-  },
-  {
-    "id": "3-subeli-ag-mimarisi",
-    "title": "3 Şubeli Kurumsal Ağ Mimarisi Simülasyonu",
-    "category": "Ağ Mühendisliği & Sanallaştırma",
-    "badge": "Zorunlu Donanım Stajı Projesi",
-    "featured": false,
-    "short": "Farklı şehirlerde 3 şubeye genişleyen kurumsal bir firmanın Cisco Packet Tracer ve sanal makinelerle simüle edilen güvenli ağ altyapısı.",
-    "problem_statement": "MEA Yazılım zorunlu donanım stajı kapsamında ele alınan senaryoda, hızla büyüyen ve üç farklı şehirde (Merkez, Şube 1, Şube 2) ofis açan bir firmanın kesintisiz, güvenli ve departmanlar arası izole haberleşebileceği bir kurumsal ağ topolojisi tasarlaması gerekiyordu.",
-    "architecture_overview": "Topoloji; Merkez ofis ve iki uzak şubenin WAN hatları üzerinden birbirine bağlandığı kurumsal bir ağ modelidir. 1) LAN Segmentasyonu: Her ofiste Yönetim, Yazılım Geliştirme, Muhasebe ve Misafir ağları için ayrı VLAN'lar oluşturuldu (802.1Q trunking). 2) Dinamik Yönlendirme: Şubeler arası ve omurga katmanında OSPF (Open Shortest Path First) protokolü konfigüre edildi. 3) Ağ Servisleri: Her şube için DHCP havuzları, DNS yönlendirmeleri, NAT/PAT kuralları ve Access Control List (ACL) güvenlik filtreleri yazıldı. 4) Sanallaştırma: Router ve switch'lere bağlı uç birimler VMware/VirtualBox sanal makineleri ile ayağa kaldırılarak paket geçişleri canlı test edildi.",
-    "key_contributions": [
-      "3 şubenin IP adresleme planını (VLSM / Subnetting) tasarladım.",
-      "Cisco Packet Tracer üzerinde router, switch, access point ve firewall cihazlarının CLI konfigürasyonlarını yazdım.",
-      "Inter-VLAN routing (Router-on-a-stick) ve OSPF dinamik yönlendirme mimarisini kurdum.",
-      "Sanal makineler üzerinde gerçek ağ trafiği oluşturarak bağlantı testlerini (ping, traceroute, throughput) başarıyla tamamladım."
-    ],
-    "challenges_and_solutions": "Şubeler arası genişlemede IP adres israfını önlemek ve gelecekteki büyümelere hazır olmak için VLSM (Variable Length Subnet Masking) hesaplamaları yapıldı. Departmanlar arası yetkisiz erişimleri engellemek için ACL (Erişim Kontrol Listesi) kuralları yazılarak sadece gerekli portlara (HTTP/HTTPS, SSH, DB) izin verildi.",
-    "results_impact": "Firmanın büyüme senaryosuna uygun, hata toleranslı ve test edilmiş bir kurumsal ağ mimarisi tasarlandı ve staj başarıyla tamamlandı.",
-    "stack": [
-      "Cisco Packet Tracer",
-      "Networking Protocols",
-      "VLAN (802.1Q)",
-      "OSPF Dynamic Routing",
-      "Inter-VLAN Routing",
-      "NAT / PAT",
-      "ACL Security Filtering",
-      "VLSM / Subnetting",
-      "VMware / VirtualBox"
-    ],
-    "github": "",
-    "demo": ""
+    "demo": "",
+    "tr": {
+      "title": "Kurumsal SSS Akıllı Asistanı (RAG & LoRA)",
+      "category": "NLP & LLM · Kurumsal Ar-Ge",
+      "role": "AI Engineer",
+      "context": "Erciyes Üniversitesi Bilgi İşlem Daire Başkanlığı (Ar-Ge Prototipi)",
+      "summary": "Kurum içi bilgi tabanından doğrulanmış kaynaklarla yanıt üreten, RAG ve LoRA ince ayar teknikleriyle araştırılmış kurumsal sohbet asistanı prototipi.",
+      "problem": "Kayıt ve dönem başlarında üniversite bilgi işlem birimine şifre sıfırlama, Eduroam ayarları, e-posta aktivasyonu ve OBS erişimi gibi konularda binlerce tekrarlayan soru geliyor. Statik SSS sayfalarında aranan bilgiyi bulmak zorlaşıyor ve destek ekibinin iş yükü artıyordu.",
+      "architecture": [
+        "Doküman İndeksleme: Kurum yönergeleri ve SSS metinleri anlamsal parçalara (chunks) bölünerek embedding vektörlerine dönüştürülüp vektör veritabanında indekslendi.",
+        "Semantik Getirme (Retrieval): Kullanıcı sorgusu vektör benzerliği ile taranarak yalnızca yüksek alaka eşiğinin üstündeki kaynak maddeler bağlama eklendi.",
+        "Yanıt Üretimi & LoRA: Türkçe destekli açık kaynaklı dil modeli, kurumsal üslup ve terminolojiye LoRA yöntemiyle adapte edilerek Django tabanlı sohbet arayüzüne bağlandı."
+      ],
+      "contributions": [
+        "Doküman parçalama (chunking), embedding ve vektör getirme hattını tasarladım.",
+        "Açık kaynaklı dil modellerini kurumsal üsluba yaklaştırmak için LoRA ince ayar deneyleri yürüttüm.",
+        "Destek senaryolarını test etmeye uygun hafif Django web sohbet prototipini geliştirdim."
+      ],
+      "challenges": "Kurumsal destek ortamında dil modellerinin uydurma bilgi (hallucination) üretmesi kabul edilemezdi. Katı kaynak bağlama prompt şablonları, yüksek benzerlik eşiği filtrelemesi ve kaynak bulunamadığında insan desteğine yönlendirme kuralı ile doğruluk güvence altına alındı.",
+      "results": "Kurumun destek süreçlerini otomatize etmeye yönelik çalışan bir teknik prototip ve sonraki geliştirme fazları için somut mimari referans oluşturuldu."
+    },
+    "en": {
+      "title": "Institutional FAQ Assistant (RAG & LoRA)",
+      "category": "NLP & LLM · Enterprise R&D",
+      "role": "AI Engineer",
+      "context": "Erciyes University IT Directorate (R&D Prototype)",
+      "summary": "Grounded institutional support chatbot prototype combining Retrieval-Augmented Generation (RAG) and LoRA fine-tuning on open-source LLMs.",
+      "problem": "At the start of every semester, the university IT helpdesk receives thousands of repetitive tickets covering password resets, Eduroam Wi-Fi setup, email activation, and portal access. Static FAQ pages were hard to navigate and created heavy support overhead.",
+      "architecture": [
+        "Document Indexing: Split institutional guides and FAQ records into semantic chunks, generated embeddings, and indexed them in a vector store.",
+        "Thresholded Retrieval: Performed semantic similarity lookup with strict relevance cutoffs to inject only verified policy excerpts into context.",
+        "Generation & Adaptation: Experimented with LoRA fine-tuning on Turkish-capable open-source LLMs to match official institutional tone behind a Django chat UI."
+      ],
+      "contributions": [
+        "Designed the ingestion, chunking, embedding, and semantic retrieval pipeline.",
+        "Ran LoRA fine-tuning experiments to adapt open-source LLMs to institutional terminology.",
+        "Built a lightweight Django web chat prototype for internal evaluation."
+      ],
+      "challenges": "Hallucinated IT instructions pose operational risk in a university setting. Enforcing strict grounding prompts, high retrieval similarity thresholds, and explicit fallback handoffs to support staff mitigated unsupported answers.",
+      "results": "Delivered a working prototype and technical blueprint guiding subsequent phases of helpdesk automation."
+    }
   },
   {
     "id": "c-sistem-programlama",
-    "title": "C ile Düşük Seviye Sistem Programlama & Bellek Yönetimi",
-    "category": "Sistem Programlama & Ar-Ge",
-    "badge": "Sürekli Gelişim & Düşük Seviye Ar-Ge",
-    "featured": false,
-    "short": "İşletim sistemi katmanlarını, donanım soyutlamalarını ve çekirdek seviyesindeki çalışma mantığını anlamak için C dili ile yürütülen sistem programlama çalışmaları.",
-    "problem_statement": "Yüksek seviyeli diller (Python, C#, Go) geliştiriciye hız kazandırsa da bellek yönetimini, işaretçileri (pointers), önbellek yerelliğini (cache locality) ve POSIX sistem çağrılarını gizler. Ölçeklenebilir ve yüksek performanslı backend sistemleri tasarlayabilmek için bu soyutlamaların altında yatan temel mimarileri kavramak gereklidir.",
-    "architecture_overview": "Linux çekirdeği ve POSIX standartları üzerinde C dili ile yürütülen deneysel projeler bütünüdür: 1) Özel Bellek Yöneticileri: malloc/free arkasındaki mantığı anlamak için arena allocator ve pool allocator yapıları kodlandı. 2) Düşük Seviyeli Veri Yapıları: Bellek verimliliği yüksek hash table, linked list ve dinamik dizi implementasyonları geliştirildi. 3) Sistem Çağrıları: fork, exec, pipe, signal ve dosya tanımlayıcıları (file descriptors) ile süreçler arası haberleşme (IPC) incelendi. 4) Bellek Analizi: Valgrind ve AddressSanitizer araçları ile memory leak ve buffer overflow analizleri yapıldı.",
-    "key_contributions": [
-      "Full-time Linux kullanıcısı olarak hobi ve araştırma projelerimi C ile kodluyorum.",
-      "Dinamik bellek tahsis algoritmaları ve pointer aritmetiği üzerine bağımsız modüller yazdım.",
-      "Valgrind ile bellek sızıntılarını ve erişim hatalarını sıfıra indirme pratikleri geliştirdim.",
-      "Boot.dev backend müfredatı ve LeetCode algoritmik problemleri ile teorik sistem bilgisini pekiştiriyorum."
-    ],
-    "challenges_and_solutions": "Manuel bellek yönetiminde yaşanan 'segmentation fault' ve 'use-after-free' hataları, AddressSanitizer ve gdb hata ayıklayıcısı yardımıyla analiz edilerek disiplinli kaynak sahipliği (RAII mantığına yakın temizleme paternleri) ile çözüldü.",
-    "results_impact": "Backend mimarilerini tasarlarken bellek maliyetlerini, asenkron çalışma modellerini ve sistem çağrısı ek yüklerini derinlemesine öngörebilen güçlü bir mühendislik temeli oluşturuldu.",
-    "stack": [
-      "C (C99 / C11)",
-      "Linux / POSIX",
-      "Memory Allocation (Arena / Pool)",
-      "Valgrind & AddressSanitizer",
-      "GDB Debugging",
-      "Pointer Arithmetic",
-      "IPC (Inter-Process Communication)",
-      "Bash Scripting"
-    ],
+    "year": "2024–2026",
+    "categoryKey": "systems",
+    "stack": ["C (C99/C11)", "Linux", "POSIX", "Arena / Pool Allocators", "Valgrind", "ASan", "GDB"],
     "github": "https://github.com/turkerkiv",
-    "demo": ""
+    "demo": "",
+    "tr": {
+      "title": "C ile Sistem Programlama & Bellek Yöneticileri",
+      "category": "Sistem Programlama · Sürekli Ar-Ge",
+      "role": "Bağımsız Geliştirici",
+      "context": "Kişisel Ar-Ge & Düşük Seviye Mühendislik Pratiği",
+      "summary": "İşletim sistemi soyutlamalarını, özel bellek tahsis edicileri (Arena/Pool Allocator) ve POSIX süreç yönetimini kavramak için C dilinde geliştirilen modüller.",
+      "problem": "Yüksek seviyeli diller üretkenlik sağlasa da bellek yerleşimi, önbellek yerelliği (cache locality), işaretçi aritmetiği ve çekirdek çağrıları gibi temel maliyetleri gizler. Yüksek performanslı backend sistemleri tasarlarken bu katmanları ezbere değil, doğrudan yazarak anlamak amaçlandı.",
+      "architecture": [
+        "Özel Bellek Tahsis Ediciler: malloc/free ek yükünü ve parçalanmayı (fragmentation) incelemek için Arena ve sabit boyutlu Pool Allocator yapıları geliştirildi.",
+        "Veri Yapıları: Bellek dostu dinamik diziler, bağlı listeler ve açık adreslemeli hash tabloları sıfırdan C ile yazıldı.",
+        "POSIX & IPC: fork, exec, pipe, sinyal yönetimi ve dosya tanımlayıcıları üzerinden süreçler arası haberleşme mekanizmaları uygulandı.",
+        "Doğrulama & Hata Ayıklama: Tüm modüller Valgrind, AddressSanitizer (ASan) ve GDB ile bellek sızıntısı ve sınır ihlallerine karşı test edildi."
+      ],
+      "contributions": [
+        "Günlük çalışma ortamım olan Linux üzerinde bağımsız bellek tahsis modülleri ve düşük seviye veri yapıları geliştirdim.",
+        "Valgrind ve AddressSanitizer ile sıfır bellek sızıntısı hedefleyen deterministik kaynak yaşam döngüsü desenleri uyguladım.",
+        "Sistem bilgisini Boot.dev backend projeleri ve algoritmik problem çözme pratiğiyle birleştirdim."
+      ],
+      "challenges": "Manuel bellek yönetiminde karşılaşılan use-after-free, hizalama (alignment) ve sınır aşımı hataları; AddressSanitizer, GDB yığın izleri ve açık sahiplik sözleşmeleriyle sistematik biçimde giderildi.",
+      "results": "Go, .NET ve Python ile backend servisleri tasarlarken bellek maliyeti, GC davranışı ve sistem çağrısı ek yükünü öngörebilen sağlam bir mühendislik temeli oluştu."
+    },
+    "en": {
+      "title": "Low-Level Systems & Custom Allocators in C",
+      "category": "Systems Programming · Ongoing R&D",
+      "role": "Independent Developer",
+      "context": "Personal R&D & Systems Engineering Practice",
+      "summary": "Experimental C modules exploring custom Arena/Pool memory allocators, cache-friendly data structures, and POSIX process/IPC internals on Linux.",
+      "problem": "High-level runtimes improve velocity while hiding memory layout, cache locality, pointer mechanics, and syscall overhead. Writing these building blocks directly in C builds first-principles intuition for designing high-throughput backend systems.",
+      "architecture": [
+        "Custom Allocators: Implemented bump/arena allocators and fixed-block pool allocators to study fragmentation and allocation latency.",
+        "Core Data Structures: Built dynamic arrays, linked structures, and open-addressed hash tables from scratch in C99/C11.",
+        "POSIX & IPC: Explored process creation and inter-process communication using fork, exec, pipes, signals, and file descriptors.",
+        "Verification Tooling: Audited memory safety and leaks systematically with Valgrind, AddressSanitizer (ASan), and GDB."
+      ],
+      "contributions": [
+        "Built standalone memory allocator and data structure libraries on Linux as a full-time Linux user.",
+        "Adopted strict ownership conventions verified for zero leaks under Valgrind and ASan.",
+        "Reinforced systems fundamentals alongside Go backend architecture and algorithmic problem solving."
+      ],
+      "challenges": "Alignment bugs, out-of-bounds reads, and use-after-free faults in manual memory management were systematically isolated using AddressSanitizer diagnostics, GDB inspection, and explicit lifetime boundaries.",
+      "results": "Established strong mental models for memory footprint, garbage collection pressure, and syscall overhead when architecting production backends in Go, .NET, and Python."
+    }
+  },
+  {
+    "id": "3-subeli-ag-mimarisi",
+    "year": "2025",
+    "categoryKey": "systems",
+    "stack": ["Cisco Packet Tracer", "VLAN (802.1Q)", "OSPF", "VLSM / Subnetting", "NAT / PAT", "ACL", "VMware", "VirtualBox"],
+    "github": "",
+    "demo": "",
+    "tr": {
+      "title": "3 Şubeli Kurumsal Ağ Mimarisi Simülasyonu",
+      "category": "Ağ Mühendisliği · Donanım Stajı",
+      "role": "Network Stajyeri",
+      "context": "MEA Yazılım (Zorunlu Donanım Stajı)",
+      "summary": "Üç farklı şehre genişleyen bir kurum için VLAN segmentasyonu, OSPF dinamik yönlendirme, ACL güvenliği ve sanal makine testleriyle tasarlanan ağ topolojisi.",
+      "problem": "Üç farklı şehirde (Merkez, Şube 1, Şube 2) faaliyet gösteren ve hızla büyüyen bir firmanın; departmanlar arası izole, IP adresi israfı yapmayan, kesintisiz ve güvenli haberleşebileceği bir kurumsal ağ mimarisine ihtiyacı ele alındı.",
+      "architecture": [
+        "LAN Segmentasyonu: Her şubede Yönetim, Yazılım, Muhasebe ve Misafir ağları 802.1Q VLAN'lar ile birbirinden ayrıldı.",
+        "Dinamik Yönlendirme: Şubeler arası WAN bağlantılarında ve omurgada OSPF protokolü ile otomatik rota yakınsaması yapılandırıldı.",
+        "Ağ Servisleri & Güvenlik: VLSM alt ağ planı, DHCP havuzları, DNS yönlendirmesi, NAT/PAT kuralları ve departman bazlı ACL erişim filtreleri yazıldı.",
+        "Canlı Sanallaştırma: Uç servisler VMware ve VirtualBox sanal makineleri üzerinde ayağa kaldırılarak trafik doğrulaması yapıldı."
+      ],
+      "contributions": [
+        "3 şubenin büyüme payını gözeten VLSM IP adresleme planını hesaplayıp dokümante ettim.",
+        "Cisco Packet Tracer üzerinde router, switch ve güvenlik cihazlarının CLI yapılandırmalarını yazdım.",
+        "Router-on-a-stick inter-VLAN routing ve OSPF yönlendirme tablosunu kurdum.",
+        "Sanal makineler üzerinde ping, traceroute ve port bazlı erişim testleriyle izolasyon kurallarını doğruladım."
+      ],
+      "challenges": "Gelecekteki büyümede IP çakışmalarını ve adres israfını önlemek için değişken uzunluklu alt ağ maskeleme (VLSM) uygulandı; departmanlar arası yetkisiz yatay erişimler yalnızca zorunlu servis portlarına (HTTP/HTTPS, SSH, DB) izin veren ACL politikalarıyla kısıtlandı.",
+      "results": "Kurumsal büyüme senaryosuna uygun, izole, hata toleranslı ve uçtan uca test edilmiş ağ mimarisi teslim edilerek zorunlu donanım stajı başarıyla tamamlandı."
+    },
+    "en": {
+      "title": "3-Branch Enterprise Network Architecture",
+      "category": "Network Engineering · Internship",
+      "role": "Network Intern",
+      "context": "MEA Yazılım (Hardware & Networking Internship)",
+      "summary": "Multi-city enterprise network topology featuring 802.1Q VLAN segmentation, OSPF routing, ACL security filtering, and VM-based traffic validation.",
+      "problem": "Modeled a growing enterprise expanding across three cities (HQ and two remote branches) requiring department-level network isolation, efficient IP allocation, and fault-tolerant inter-branch connectivity.",
+      "architecture": [
+        "LAN Segmentation: Isolated Management, Engineering, Finance, and Guest traffic per site via 802.1Q VLANs.",
+        "Dynamic Routing: Configured OSPF across WAN links and backbone routers for automated route convergence.",
+        "Core Services & Security: Applied VLSM addressing, per-branch DHCP pools, DNS, NAT/PAT, and granular ACL rules.",
+        "VM Simulation: Deployed virtualized endpoints across VMware and VirtualBox to verify live traffic paths."
+      ],
+      "contributions": [
+        "Calculated and documented a scalable VLSM subnetting plan across all three offices.",
+        "Authored Cisco CLI configurations for routers, switches, and access controls in Packet Tracer.",
+        "Configured router-on-a-stick inter-VLAN routing and OSPF area routing.",
+        "Validated connectivity and ACL isolation with live ping, traceroute, and port tests across VMs."
+      ],
+      "challenges": "Preventing IP address exhaustion across future expansion required strict VLSM planning, while stopping unauthorized lateral movement between departments demanded least-privilege ACLs allowing only required service ports.",
+      "results": "Delivered a verified, resilient multi-branch topology and completed the mandatory hardware internship."
+    }
+  },
+  {
+    "id": "upwork-oyun-sistemleri",
+    "year": "2022",
+    "categoryKey": "product",
+    "stack": ["C#", "Unity", "2D Physics", "Game AI", "RNG & Probability", "UI/UX"],
+    "github": "",
+    "demo": "",
+    "tr": {
+      "title": "Freelance 2D Oyun & Olasılık Motorları",
+      "category": "Oyun Geliştirme · Upwork",
+      "role": "Freelance Game Developer",
+      "context": "Upwork (Uzaktan · 2 Ticari Teslimat)",
+      "summary": "Bağımsız olarak teslim edilen fizik tabanlı mobil 2D basketbol oyunu ile fiziksel cihaz uyumlu slot oyunu için C# RNG ve olasılık motoru.",
+      "problem": "İki farklı müşteri projesinde; birinde sıfırdan akıcı mobil 2D spor oynanışı ve rekabetçi bot davranışı, diğerinde ise fiziksel oyun cihazıyla uyumlu, doğrulanabilir olasılık dağılımına sahip dinamik makara sistemi geliştirilmesi gerekiyordu.",
+      "architecture": [
+        "Mobil 2D Basketbol Oyunu: 2D fizik motoru üzerine kurulu yörünge/atış mekanikleri, durum makinesi (state machine) tabanlı rakip bot yapay zekası ve mobil ekranlara uyarlı UI/UX katmanı tek elde kurgulandı.",
+        "Fiziksel Cihaz Uyumlu Slot Oyunu: Görsel animasyondan bağımsız çalışan C# tabanlı rastgele sayı üretimi (RNG) ve ağırlıklı olasılık hesaplama motoru, dinamik makara animasyon kontrolcüsüyle ayrıştırıldı."
+      ],
+      "contributions": [
+        "Mobil 2D basketbol oyununun tasarım, fizik mekanikleri, bot zekası ve arayüz dahil tüm kod tabanını tek başıma geliştirip teslim ettim.",
+        "Slot oyununda 2D artist ile koordineli çalışarak olasılık tablolarını, RNG mantığını ve makara duruş animasyonlarını C# ile mimariledim.",
+        "Her iki projede müşteri geri bildirim döngülerini yöneterek kararlı ilk sürümleri zamanında teslim ettim."
+      ],
+      "challenges": "Slot oyununda görsel makara hızları ve duruş efektlerinin matematiksel olasılık dağılımını etkilememesi kritikti. Sonuç üretimi animasyon katmanından tamamen ayrıştırılarak önce olasılık motorunun deterministik sonucu belirlemesi, ardından animasyon sisteminin bu hedefe yumuşak geçiş yapması sağlandı.",
+      "results": "Üniversite öncesinde iki uluslararası uzaktan yazılım projesinin uçtan uca geliştirilmesi ve başarıyla teslim edilmesi sağlandı."
+    },
+    "en": {
+      "title": "Freelance 2D Game & Probability Systems",
+      "category": "Game Development · Upwork",
+      "role": "Freelance Game Developer",
+      "context": "Upwork (Remote · 2 Commercial Deliveries)",
+      "summary": "Solo-delivered physics-driven mobile 2D basketball game and a C# RNG, probability, and reel animation engine for a hardware-compatible slot title.",
+      "problem": "Two separate client engagements required distinct real-time architectures: a responsive solo-built mobile 2D sports game with engaging AI opponents, and a hardware-compatible slot game requiring verifiable probability distributions decoupled from visual animations.",
+      "architecture": [
+        "Mobile 2D Basketball Game: Built physics-driven shot trajectories, state-machine AI bots, and responsive mobile UI/UX as a single cohesive codebase.",
+        "Hardware-Compatible Slot Game: Decoupled the C# RNG and weighted probability calculator from the dynamic reel animation controller so outcomes remain strictly deterministic."
+      ],
+      "contributions": [
+        "Owned game design, 2D physics mechanics, AI bot behavior, and UI/UX end-to-end for the mobile basketball release.",
+        "Collaborated with a 2D artist to implement C# RNG systems, payout probability tables, and smooth reel animations for the slot game v1 release.",
+        "Managed remote client milestones and delivered stable commercial builds on schedule."
+      ],
+      "challenges": "Ensuring visual reel timing never biased underlying payout odds required clean architectural separation: the probability engine resolves outcomes upfront while the animation layer smoothly interpolates reels to the predetermined stops.",
+      "results": "Successfully shipped two paid international freelance projects prior to starting university."
+    }
   }
 ]

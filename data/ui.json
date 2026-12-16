@@ -1,0 +1,154 @@
+{
+  "tr": {
+    "meta": {
+      "homeTitle": "Türker Kıvılcım — Yazılım Geliştirici & Yapay Zeka Mühendisi",
+      "homeDesc": "Türker Kıvılcım'ın kişisel portfolyosu ve teknik blogu. Backend mimarileri, bilgisayarlı görü, düşük seviyeli sistem programlama ve Ar-Ge projeleri.",
+      "projectTitle": "Proje İncelemesi — Türker Kıvılcım",
+      "blogTitle": "Blog & Teknik Notlar — Türker Kıvılcım"
+    },
+    "nav": {
+      "skipToContent": "Ana içeriğe geç",
+      "navLabel": "Ana gezinme",
+      "experience": "Deneyim",
+      "projects": "Projeler",
+      "blog": "Blog",
+      "contact": "İletişim",
+      "switchToDark": "Koyu temaya geç",
+      "switchToLight": "Açık temaya geç",
+      "langSwitchLabel": "Switch language to English",
+      "backToTop": "↑ Başa dön"
+    },
+    "sections": {
+      "experience": "Deneyim",
+      "communities": "Topluluk & Gönüllü Roller",
+      "projects": "Projeler",
+      "projectsLead": "Mimari kararları, teknik zorlukları ve sonuçları incelemek için bir proje seçin.",
+      "credentials": "Eğitim, Başarılar & Diller",
+      "education": "Eğitim",
+      "honors": "Başarılar & Ödüller",
+      "languages": "Diller",
+      "skills": "Teknik Yetkinlikler",
+      "writing": "Son Yazılar",
+      "contact": "İletişim"
+    },
+    "projectCategories": [
+      { "key": "all", "label": "Tümü" },
+      { "key": "ai", "label": "Yapay Zeka" },
+      { "key": "systems", "label": "Sistem & Ağ" },
+      { "key": "product", "label": "Oyun & Ürün" }
+    ],
+    "labels": {
+      "cv": "Özgeçmiş (PDF)",
+      "backHome": "Ana sayfaya dön",
+      "backToProjects": "Tüm projeler",
+      "backToBlog": "Tüm yazılara dön",
+      "allPosts": "Tüm yazılar",
+      "previousProject": "Önceki proje",
+      "nextProject": "Sonraki proje",
+      "searchPostsLabel": "Yazılarda ara",
+      "searchPostsPlaceholder": "Başlık veya etiket ara...",
+      "allTags": "Tümü",
+      "noPostsMatch": "Aramanızla eşleşen yazı bulunamadı.",
+      "tocTitle": "İçindekiler",
+      "copyCode": "Kopyala",
+      "copiedCode": "Kopyalandı",
+      "notFoundTitle": "İçerik bulunamadı",
+      "notFoundDesc": "Aradığınız sayfa taşınmış veya kaldırılmış olabilir.",
+      "project": {
+        "role": "Rol",
+        "period": "Dönem",
+        "context": "Bağlam",
+        "problem": "Problem & İhtiyaç",
+        "architecture": "Sistem Mimarisi",
+        "contributions": "Mühendislik Katkıları",
+        "challenges": "Teknik Zorluklar & Çözümler",
+        "results": "Sonuç & Etki",
+        "stack": "Kullanılan Teknolojiler",
+        "links": "Bağlantılar"
+      }
+    },
+    "blogPage": {
+      "title": "Blog & Teknik Notlar",
+      "subtitle": "Backend mimarileri, gerçek zamanlı görüntü işleme, akustik modelleme ve düşük seviyeli sistemler üzerine çalışma notları."
+    },
+    "footer": {
+      "note": "Türker Kıvılcım · Sade statik HTML/CSS/JS"
+    }
+  },
+  "en": {
+    "meta": {
+      "homeTitle": "Türker Kıvılcım — Software Developer & AI Engineer",
+      "homeDesc": "Personal portfolio and engineering notes of Türker Kıvılcım. Backend architecture, computer vision, low-level systems programming, and R&D projects.",
+      "projectTitle": "Project Case Study — Türker Kıvılcım",
+      "blogTitle": "Writing & Engineering Notes — Türker Kıvılcım"
+    },
+    "nav": {
+      "skipToContent": "Skip to main content",
+      "navLabel": "Primary navigation",
+      "experience": "Experience",
+      "projects": "Projects",
+      "blog": "Blog",
+      "contact": "Contact",
+      "switchToDark": "Switch to dark theme",
+      "switchToLight": "Switch to light theme",
+      "langSwitchLabel": "Dili Türkçeye çevir",
+      "backToTop": "↑ Back to top"
+    },
+    "sections": {
+      "experience": "Experience",
+      "communities": "Communities & Volunteering",
+      "projects": "Projects",
+      "projectsLead": "Select any project for architectural breakdown, trade-offs, and technical outcomes.",
+      "credentials": "Education, Honors & Languages",
+      "education": "Education",
+      "honors": "Honors & Awards",
+      "languages": "Languages",
+      "skills": "Technical Skills",
+      "writing": "Recent Writing",
+      "contact": "Contact"
+    },
+    "projectCategories": [
+      { "key": "all", "label": "All" },
+      { "key": "ai", "label": "AI & Vision" },
+      { "key": "systems", "label": "Systems & Net" },
+      { "key": "product", "label": "Games & Product" }
+    ],
+    "labels": {
+      "cv": "Resume (PDF)",
+      "backHome": "Back to home",
+      "backToProjects": "All projects",
+      "backToBlog": "Back to all posts",
+      "allPosts": "All posts",
+      "previousProject": "Previous project",
+      "nextProject": "Next project",
+      "searchPostsLabel": "Search posts",
+      "searchPostsPlaceholder": "Search by title or tag...",
+      "allTags": "All",
+      "noPostsMatch": "No posts match your search.",
+      "tocTitle": "Contents",
+      "copyCode": "Copy",
+      "copiedCode": "Copied",
+      "notFoundTitle": "Content not found",
+      "notFoundDesc": "The page you are looking for may have been moved or removed.",
+      "project": {
+        "role": "Role",
+        "period": "Period",
+        "context": "Context",
+        "problem": "Problem & Motivation",
+        "architecture": "System Architecture",
+        "contributions": "Key Engineering Contributions",
+        "challenges": "Technical Challenges & Trade-offs",
+        "results": "Outcome & Impact",
+        "stack": "Technology Stack",
+        "links": "Links"
+      }
+    },
+    "blogPage": {
+      "title": "Writing & Engineering Notes",
+      "subtitle": "Working notes on backend architecture, real-time computer vision, acoustic modeling, and low-level systems."
+    },
+    "footer": {
+      "note": "Türker Kıvılcım · Plain static HTML/CSS/JS"
+    }
+  }
+}

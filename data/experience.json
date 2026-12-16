@@ -1,0 +1,148 @@
+{
+  "work": [
+    {
+      "tr": {
+        "role": "Full-stack AI Engineer (Part-Time)",
+        "org": "Erciyes Üniversitesi Bilgi İşlem Daire Başkanlığı",
+        "period": "01/2025 – Günümüz",
+        "location": "Kayseri",
+        "bullets": [
+          "Kampüs nizamiyelerindeki IP kameralardan araç ve kişi geçişlerini sayan uçtan uca görüntü işleme sistemini sıfırdan kurup canlıya aldım (özel veri seti, YOLOv8/v11 kıyaslaması, ByteTrack takip, Django yönetim paneli, WebSocket canlı akış, Nginx & Linux sunucu yapılandırması).",
+          "Kurum içi destek süreçlerini kolaylaştırmak amacıyla RAG ve LoRA teknikleriyle özel LLM tabanlı SSS chatbot araştırması ve web arayüz prototipi geliştirdim."
+        ]
+      },
+      "en": {
+        "role": "Full-stack AI Engineer (Part-Time)",
+        "org": "Erciyes University — IT Directorate",
+        "period": "01/2025 – Present",
+        "location": "Kayseri",
+        "bullets": [
+          "Architected and shipped an end-to-end vehicle and pedestrian counting platform over campus gate IP camera streams (custom dataset curation, YOLOv8/v11 benchmarking, ByteTrack tracking, Django analytics dashboard, WebSocket live inference feed, Nginx & Linux VM deployment).",
+          "Researched and prototyped an internal FAQ assistant using RAG pipelines and LoRA fine-tuning on open-source LLMs with a lightweight web interface."
+        ]
+      }
+    },
+    {
+      "tr": {
+        "role": "Network Stajyeri",
+        "org": "MEA Yazılım",
+        "period": "07/2025 – 08/2025",
+        "location": "Kayseri",
+        "bullets": [
+          "Zorunlu donanım stajı kapsamında 3 farklı şehre büyüyen kurumsal bir firma için Cisco Packet Tracer üzerinde VLAN, inter-VLAN routing, OSPF, VLSM subnetting ve ACL politikaları içeren ağ mimarisi tasarladım.",
+          "Tüm ağ servislerini VMware ve VirtualBox sanal makineleri üzerinde ayağa kaldırarak paket trafiğini canlı ortamda doğruladım."
+        ]
+      },
+      "en": {
+        "role": "Network Engineering Intern",
+        "org": "MEA Yazılım",
+        "period": "07/2025 – 08/2025",
+        "location": "Kayseri",
+        "bullets": [
+          "Designed a 3-branch enterprise network topology in Cisco Packet Tracer featuring VLAN segmentation, inter-VLAN routing, OSPF dynamic routing, VLSM subnetting, and ACL security policies.",
+          "Simulated network services across VMware and VirtualBox virtual machines to validate end-to-end routing and isolation."
+        ]
+      }
+    },
+    {
+      "tr": {
+        "role": "IT Teknisyeni",
+        "org": "İskenderun Net Enerji · Tosyalı Holding",
+        "period": "05/2023 – 08/2023",
+        "location": "Hatay",
+        "bullets": [
+          "Yeni kurulan Tosyalı Holding Tosçelik fabrikasının endüstriyel ağ altyapısında Cat6, Cat7 ve fiber optik kablolama, kanal döşeme ve sonlandırma süreçlerinde görev aldım."
+        ]
+      },
+      "en": {
+        "role": "IT Technician",
+        "org": "İskenderun Net Enerji · Tosyalı Holding",
+        "period": "05/2023 – 08/2023",
+        "location": "Hatay",
+        "bullets": [
+          "Supported industrial network infrastructure deployment at a newly constructed Tosyalı Holding Tosçelik facility, performing Cat6, Cat7, and fiber-optic cabling and termination."
+        ]
+      }
+    },
+    {
+      "tr": {
+        "role": "Freelancer Oyun Geliştirici",
+        "org": "Upwork",
+        "period": "09/2022 – 12/2022",
+        "location": "Uzaktan",
+        "bullets": [
+          "Mobil 2D basketbol oyunu: Oyun tasarımı, fizik tabanlı atış mekanikleri, bot yapay zekası ve UI/UX geliştirmesini tek başıma uçtan uca tamamlayıp teslim ettim.",
+          "Fiziksel cihaz uyumlu slot oyunu: 2D artist ile iş birliği içinde C# ile rastgele sayı üretimi (RNG), olasılık algoritmaları ve dinamik makara animasyon sistemlerini geliştirerek ilk sürümü teslim ettim."
+        ]
+      },
+      "en": {
+        "role": "Freelance Game Developer",
+        "org": "Upwork",
+        "period": "09/2022 – 12/2022",
+        "location": "Remote",
+        "bullets": [
+          "Mobile 2D basketball game: Delivered end-to-end as solo developer, covering game design, physics-based shooting mechanics, AI bot logic, and UI/UX.",
+          "Hardware-compatible slot game: Collaborated with a 2D artist to architect RNG logic, probability algorithms, and dynamic reel animation systems in C#, delivering the v1 release."
+        ]
+      }
+    }
+  ],
+  "communities": [
+    {
+      "tr": {
+        "role": "Kurucu Yönetim Kurulu Üyesi & Proje Yönetim Sorumlusu",
+        "org": "Yazılım Teknolojileri Kulübü (YAZTEK)",
+        "period": "06/2025 – 03/2026",
+        "summary": "21 öğrenciyi takımlara organize ederek 7 adet TÜBİTAK 2209-A projesi oluşturulmasına mentorluk ettim (4'ü destek almaya hak kazandı) ve 3 kategoride TEKNOFEST takımı koordine ettim."
+      },
+      "en": {
+        "role": "Founding Board Member & Project Management Lead",
+        "org": "Software Technologies Club (YAZTEK)",
+        "period": "06/2025 – 03/2026",
+        "summary": "Organized 21 students into research teams to author 7 TÜBİTAK 2209-A proposals (4 funded) and coordinated 3 TEKNOFEST competition teams."
+      }
+    },
+    {
+      "tr": {
+        "role": "Başkan Yardımcısı",
+        "org": "AWS Öğrenci Geliştiricileri Topluluğu · Erciyes Üniversitesi",
+        "period": "2025 – Günümüz",
+        "summary": "Üniversite bünyesinde bulut mimarileri, backend geliştirme ve teknik topluluk etkinliklerinin organizasyonunda görev alıyorum."
+      },
+      "en": {
+        "role": "Vice President",
+        "org": "AWS Student Developers Community · Erciyes University",
+        "period": "2025 – Present",
+        "summary": "Co-organizing cloud architecture workshops, backend engineering sessions, and student developer meetups."
+      }
+    },
+    {
+      "tr": {
+        "role": "Başkan Yardımcısı & Takım Kaptanı",
+        "org": "Yapay Zeka Kulübü / EruAI Ada Lovelace",
+        "period": "10/2024 – 06/2025",
+        "summary": "Yapay zeka eğitimleri ve bootcampler düzenledim; 7 kişilik TEKNOFEST takımına kaptanlık yaparak Türkiye 1.liği ve TÜBİTAK 2209-A kabulü elde ettik."
+      },
+      "en": {
+        "role": "Vice President & Team Captain",
+        "org": "AI Club / EruAI Ada Lovelace",
+        "period": "10/2024 – 06/2025",
+        "summary": "Organized AI bootcamps and led a 7-person TEKNOFEST team to 1st place nationally in preliminary evaluation alongside a funded TÜBİTAK 2209-A project."
+      }
+    },
+    {
+      "tr": {
+        "role": "Frontend Developer (Gönüllü)",
+        "org": "MEA Yazılım",
+        "period": "10/2024 – 02/2025",
+        "summary": "Üniversite akademisyenlerinin yürüttüğü canlı projede Metronic UI üzerinde refactoring, performans iyileştirmesi ve REST API entegrasyonları gerçekleştirdim."
+      },
+      "en": {
+        "role": "Frontend Developer (Volunteer)",
+        "org": "MEA Yazılım",
+        "period": "10/2024 – 02/2025",
+        "summary": "Refactored and optimized a Metronic UI production interface for an academic research initiative, integrating updated REST APIs."
+      }
+    }
+  ]
+}

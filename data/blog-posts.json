@@ -1,0 +1,21 @@
+[
+  {
+    "slug": "rtsp-yolo-websocket",
+    "date": "2026-11-12",
+    "readingTime": {
+      "tr": "6 dk okuma",
+      "en": "6 min read"
+    },
+    "tags": ["computer-vision", "backend", "websocket", "yolo"],
+    "tr": {
+      "title": "RTSP Akışlarından WebSocket'e: Gerçek Zamanlı YOLO Hattında Gecikmeyi 250ms Altına İndirmek",
+      "summary": "Çoklu IP güvenlik kamerasından gelen RTSP akışlarını YOLO + ByteTrack ile işleyip tarayıcıya düşük gecikmeyle aktarırken karşılaştığımız darboğazlar ve mimari çözümler.",
+      "file": "data/blog/rtsp-yolo-websocket.tr.md"
+    },
+    "en": {
+      "title": "From RTSP Streams to WebSocket: Keeping a Live YOLO Pipeline Under 250ms",
+      "summary": "Bottlenecks and architectural lessons from running YOLO + ByteTrack over live campus IP camera feeds and streaming annotated frames to web browsers.",
+      "file": "data/blog/rtsp-yolo-websocket.en.md"
+    }
+  }
+]

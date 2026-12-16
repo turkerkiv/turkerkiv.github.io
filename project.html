@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      var s = localStorage.getItem("color-scheme");
+      if (s === "light" || s === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+      }
+    } catch (e) {}
+  </script>
+  <title>Proje İncelemesi — Türker Kıvılcım</title>
+  <meta name="description" content="Türker Kıvılcım mühendislik proje incelemesi: problem tanımı, sistem mimarisi, teknik zorluklar ve sonuçlar.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500&display=swap">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <a id="skipLink" href="#main-content" class="skip-link visually-hidden">Ana içeriğe geç</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="site-brand">Türker Kıvılcım</a>
+      <div class="header-right">
+        <nav id="primaryNav" class="site-nav" aria-label="Ana gezinme">
+          <a id="navExperience" href="index.html#experience">Deneyim</a>
+          <a id="navProjects" href="index.html#projects" aria-current="page">Projeler</a>
+          <a id="navBlog" href="blog.html">Blog</a>
+          <a id="navContact" href="index.html#contact">İletişim</a>
+        </nav>
+        <div class="header-controls">
+          <button id="langToggle" type="button" class="control-btn" aria-label="Switch language to English">EN</button>
+          <button id="themeToggle" type="button" class="control-btn">
+            <span class="theme-option-dark">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+              <span id="themeLabelDark" class="visually-hidden">Koyu temaya geç</span>
+            </span>
+            <span class="theme-option-light">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+              </svg>
+              <span id="themeLabelLight" class="visually-hidden">Açık temaya geç</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <article id="projectRoot"></article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span id="footerYear">2026</span> <span id="footerNote">Türker Kıvılcım · Sade statik HTML/CSS/JS</span></span>
+      <a href="index.html">← Türker Kıvılcım</a>
+    </div>
+  </footer>
+
+  <script type="module" src="js/project.js"></script>
+</body>
+</html>
