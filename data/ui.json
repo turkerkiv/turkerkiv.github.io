@@ -10,10 +10,10 @@
       "skipToContent": "Ana içeriğe geç",
       "navLabel": "Ana gezinme",
       "about": "Hakkında",
+      "craft": "Yaklaşım",
       "projects": "Projeler",
       "experience": "Deneyim",
       "blog": "Blog",
-      "contact": "İletişim",
       "copy": "Kopyala",
       "copied": "Kopyalandı!",
       "switchToDark": "Koyu temaya geç",
@@ -25,55 +25,68 @@
       "headlineStrong": "Sistemler kurar,",
       "headlineMuted": "yapay zekayı canlıya alır & kod yazarım.",
       "handNote": "Türker Kıvılcım, resmi olmak gerekirse",
-      "greetings": [
-        "Selam, ben Türker",
-        "Şu an Linux + C + Go",
-        "250ms altı canlı YOLO",
-        "Kahve → kod → deploy"
-      ],
-      "greetHint": "Tıkla",
-      "badges": [
-        { "text": "Canlıda · Erciyes Üniv.", "tone": "lime" },
-        { "text": "TÜBİTAK 2209-A", "tone": "blue" },
-        { "text": "TEKNOFEST 1.si · 96/100", "tone": "pink" },
-        { "text": "C / Linux / Go / .NET", "tone": "neutral" }
-      ],
-      "terminalTitle": "turker@kayseri — ~/systems",
-      "terminalLines": [
-        "$ status --current",
-        "→ Full-stack AI Engineer @ Erciyes Üniv. BİDB (Canlı Sistem)",
-        "$ stack --primary",
-        "→ .NET · Python · Go · C · React · YOLO · Kaldi · PostgreSQL",
-        "$ open-to",
-        "→ Backend / AI mühendisliği · Hibrit & Uzaktan"
+      "hatAria": "Bereyi salla",
+      "quips": [
+        { "text": "Selam, ben Türker", "sub": "Kayseri, TR · tıkla" },
+        { "text": "Evet, C'de segfault çözerim.", "sub": "valgrind: 0 leaks" },
+        { "text": "250ms altı canlı YOLO.", "sub": "RTSP → WebSocket" },
+        { "text": "Kahve → kod → deploy.", "sub": "Linux + Go + .NET" }
       ]
     },
-    "aboutStrip": {
-      "headingStrong": "Soyutlamaların altını,",
-      "headingMuted": "çalışan sistemlerle birleştiririm.",
-      "principles": [
-        {
-          "no": "01",
-          "tag": "anla",
-          "tone": "pink",
-          "title": "Ezber değil, temel mantık.",
-          "desc": "Bellek yönetimi, ağ katmanları ve işletim sistemi dinamiklerini doğrudan C ve Linux üzerinde yazarak öğreniyorum."
+    "bio": {
+      "chips": ["Erciyes Üniv. BİDB", "TÜBİTAK 2209-A", "TEKNOFEST 1.si", "YAZTEK"],
+      "line1a": "Sistemlerin altını",
+      "pill1": "anlar",
+      "line1b": "& backend kurar,",
+      "line2a": "yapay zekayı",
+      "pill2": "eğitir",
+      "line2b": "ve gerçek sunucuda",
+      "pill3": "canlıya alırım",
+      "line3b": "—",
+      "pill4": "7/24",
+      "line3c": "çalışan kodla."
+    },
+    "craft": {
+      "headingStrong": "Kod, mimari",
+      "headingMuted": "& gerçek sistemler.",
+      "subtitle": "Sadece çalışan değil, hissedilen ve üretimde ayakta kalan sistemler kurmaya odaklanıyorum.",
+      "cards": {
+        "pipeline": {
+          "kick": "Python · Django · Nginx",
+          "title": "Kameradan canlı yayına.",
+          "desc": "Model eğitimi tek başına yetmez; RTSP akışından düşük gecikmeli WebSocket yayınına tüm hattı uçtan uca kurarım.",
+          "stages": ["RTSP", "YOLO", "WebSocket", "Canlı"],
+          "liveChecks": ["7/24 kampüs nizamiye sayımı", "Uçtan uca gecikme < 250ms", "Nginx SSL & Linux VM canlıda"]
         },
-        {
-          "no": "02",
-          "tag": "üret",
-          "tone": "blue",
-          "title": "Prototipten canlı sunucuya.",
-          "desc": "Modeli sadece notebook'ta bırakmam; veri setinden WebSocket yayınına, Nginx ve Linux sunucuya kadar uçtan uca taşırım."
+        "pureCode": {
+          "kick": "Saf 2D · 60fps",
+          "title": "2D, saf kodla.",
+          "desc": "Ağır kütüphaneler veya gereksiz katmanlar yerine yalın, hızlı ve doğrudan kontrol edebildiğim araçlarla üretiyorum.",
+          "lineA": "Her",
+          "lineB": "piksel ve",
+          "lineC": "bileşen",
+          "lineD": "saf kodla.",
+          "caption": "0 bundler · 0 ağır 3D · 60fps saf HTML/CSS/JS",
+          "toggleOn": "Aktif",
+          "toggleOff": "Sade"
         },
-        {
-          "no": "03",
-          "tag": "ölç",
-          "tone": "lime",
-          "title": "Sade, hızlı, ölçülebilir.",
-          "desc": "Gecikmeyi 250ms altına çekmek, bellek sızıntısını sıfırlamak ve gerçekten kullanılan mühendislik çözümleri üretmek önceliğim."
+        "hold": {
+          "kick": "Dokunsal · JS",
+          "title": "Hissedilen arayüzler.",
+          "desc": "Geri bildirimi net, tepkisi anlık ve kullanması keyifli mühendislik arayüzleri — basılı tut, sistem yanıt versin.",
+          "idle": "↑ Basılı tut · Deploy",
+          "done": "✓ Canlıya alındı!",
+          "hint": "basılı tut (veya Space), sistem tepki versin",
+          "burst": ["200 OK", "0 leaks", "198ms"]
+        },
+        "knoll": {
+          "kick": "Yığın · Oyun Alanı",
+          "title": "Her şey yerli yerinde.",
+          "desc": "Günlük kullandığım diller, çerçeveler ve sistem araçları. Dağınık mı geldi? Auto layout ile hizala.",
+          "autoLayout": "Auto layout",
+          "scatterHint": "hizalamak için tıkla"
         }
-      ]
+      }
     },
     "sections": {
       "projectsStrong": "Seçili",
@@ -120,8 +133,8 @@
       "copiedCode": "Kopyalandı",
       "notFoundTitle": "İçerik bulunamadı",
       "notFoundDesc": "Aradığınız sayfa taşınmış veya kaldırılmış olabilir.",
-      "clockCity": "Kayseri, TR",
-      "clockZone": "UTC+3 · Yerel Saat",
+      "homeBase": "ana üs",
+      "overlapBadge": "✦ ortak çalışma penceresi · 15:00–18:00 Kayseri",
       "availability": "Hibrit & Uzaktan · Açık",
       "project": {
         "role": "Rol",
@@ -142,7 +155,7 @@
       "subtitle": "Backend mimarileri, gerçek zamanlı görüntü işleme, akustik modelleme ve düşük seviyeli sistemler üzerine çalışma notları."
     },
     "footer": {
-      "note": "Türker Kıvılcım · Saf HTML/CSS/JS"
+      "note": "Türker Kıvılcım · Saf 2D HTML/CSS/JS"
     }
   },
   "en": {
@@ -156,10 +169,10 @@
       "skipToContent": "Skip to main content",
       "navLabel": "Primary navigation",
       "about": "About",
+      "craft": "Craft",
       "projects": "Projects",
       "experience": "Experience",
       "blog": "Blog",
-      "contact": "Contact",
       "copy": "Copy",
       "copied": "Copied!",
       "switchToDark": "Switch to dark theme",
@@ -171,55 +184,68 @@
       "headlineStrong": "I build backends,",
       "headlineMuted": "ship live AI & write systems code.",
       "handNote": "Türker Kıvılcım, if we're being formal",
-      "greetings": [
-        "Hi, I'm Türker",
-        "Currently: Linux + C + Go",
-        "Sub-250ms live YOLO",
-        "Coffee → code → deploy"
-      ],
-      "greetHint": "Click me",
-      "badges": [
-        { "text": "Live · Erciyes Univ.", "tone": "lime" },
-        { "text": "TÜBİTAK 2209-A", "tone": "blue" },
-        { "text": "TEKNOFEST 1st · 96/100", "tone": "pink" },
-        { "text": "C / Linux / Go / .NET", "tone": "neutral" }
-      ],
-      "terminalTitle": "turker@kayseri — ~/systems",
-      "terminalLines": [
-        "$ status --current",
-        "→ Full-stack AI Engineer @ Erciyes Univ. IT Directorate (Production)",
-        "$ stack --primary",
-        "→ .NET · Python · Go · C · React · YOLO · Kaldi · PostgreSQL",
-        "$ open-to",
-        "→ Backend / AI Engineering · Hybrid & Remote"
+      "hatAria": "Tip the hat",
+      "quips": [
+        { "text": "Hi, I'm Türker", "sub": "Kayseri, TR · click me" },
+        { "text": "Yes, I debug C segfaults.", "sub": "valgrind: 0 leaks" },
+        { "text": "Sub-250ms live YOLO.", "sub": "RTSP → WebSocket" },
+        { "text": "Coffee → code → deploy.", "sub": "Linux + Go + .NET" }
       ]
     },
-    "aboutStrip": {
-      "headingStrong": "Understanding the layers below,",
-      "headingMuted": "shipping systems that hold up.",
-      "principles": [
-        {
-          "no": "01",
-          "tag": "understand",
-          "tone": "pink",
-          "title": "First principles over frameworks.",
-          "desc": "I study memory allocators, networking, and OS internals directly in C and Linux so backend abstractions never feel like magic."
+    "bio": {
+      "chips": ["Erciyes Univ. IT", "TÜBİTAK 2209-A", "TEKNOFEST 1st", "YAZTEK"],
+      "line1a": "I",
+      "pill1": "understand",
+      "line1b": "the layers below, build",
+      "line2a": "real",
+      "pill2": "AI & backends",
+      "line2b": "and",
+      "pill3": "ship them",
+      "line3b": "into",
+      "pill4": "24/7",
+      "line3c": "production."
+    },
+    "craft": {
+      "headingStrong": "Code, systems",
+      "headingMuted": "& live craft.",
+      "subtitle": "I care about software that feels responsive, stays transparent under the hood, and survives production.",
+      "cards": {
+        "pipeline": {
+          "kick": "Python · Django · Nginx",
+          "title": "From camera to live stream.",
+          "desc": "Models don't end in notebooks—I build the full path from RTSP ingestion to sub-250ms WebSocket streams.",
+          "stages": ["RTSP", "YOLO", "WebSocket", "Live"],
+          "liveChecks": ["24/7 campus gate counting", "End-to-end latency < 250ms", "Nginx SSL & Linux VM live"]
         },
-        {
-          "no": "02",
-          "tag": "ship",
-          "tone": "blue",
-          "title": "From notebook to production.",
-          "desc": "Models don't stop at validation metrics—I own the dataset, inference worker, WebSocket feed, Nginx config, and Linux VM rollout."
+        "pureCode": {
+          "kick": "Pure 2D · 60fps",
+          "title": "2D, built in pure code.",
+          "desc": "Instead of heavy runtimes and bloated bundles, I prefer crisp, lightweight interfaces built from first principles.",
+          "lineA": "Every",
+          "lineB": "pixel &",
+          "lineC": "widget is",
+          "lineD": "pure code.",
+          "caption": "0 bundler · 0 heavy 3D · 60fps plain HTML/CSS/JS",
+          "toggleOn": "Active",
+          "toggleOff": "Calm"
         },
-        {
-          "no": "03",
-          "tag": "measure",
-          "tone": "lime",
-          "title": "Fast, clean, measurable.",
-          "desc": "Cutting live latency under 250ms, eliminating memory leaks, and shipping reliable software people actually depend on."
+        "hold": {
+          "kick": "Tactile · JS",
+          "title": "Interfaces you can feel.",
+          "desc": "Immediate tactile feedback, zero lag, and crisp micro-interactions—press and hold to watch the pipeline answer.",
+          "idle": "↑ Hold to deploy",
+          "done": "✓ Deployed!",
+          "hint": "press & hold (or Space), watch it respond",
+          "burst": ["200 OK", "0 leaks", "198ms"]
+        },
+        "knoll": {
+          "kick": "Stack · Playground",
+          "title": "Everything in its place.",
+          "desc": "Daily languages, frameworks, and Linux tooling. Looking messy? Flip Auto layout to snap everything into order.",
+          "autoLayout": "Auto layout",
+          "scatterHint": "click to tidy up"
         }
-      ]
+      }
     },
     "sections": {
       "projectsStrong": "Selected",
@@ -266,8 +292,8 @@
       "copiedCode": "Copied",
       "notFoundTitle": "Content not found",
       "notFoundDesc": "The page you are looking for may have been moved or removed.",
-      "clockCity": "Kayseri, TR",
-      "clockZone": "UTC+3 · Local Time",
+      "homeBase": "home base",
+      "overlapBadge": "✦ overlap window · 15:00–18:00 Kayseri",
       "availability": "Hybrid & Remote · Open",
       "project": {
         "role": "Role",
@@ -288,7 +314,7 @@
       "subtitle": "Working notes on backend architecture, real-time computer vision, acoustic modeling, and low-level systems."
     },
     "footer": {
-      "note": "Türker Kıvılcım · Plain HTML/CSS/JS"
+      "note": "Türker Kıvılcım · Pure 2D HTML/CSS/JS"
     }
   }
 }

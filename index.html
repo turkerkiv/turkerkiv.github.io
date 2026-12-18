@@ -22,15 +22,21 @@
 <body id="top">
   <a id="skipLink" href="#main-content" class="skip-link visually-hidden">Ana içeriğe geç</a>
 
-  <!-- Floating 3-Pill Navigation Bar -->
+  <!-- Floating 3-Pill Header -->
   <header class="floating-nav">
     <a href="#top" class="nav-pill nav-pill--brand">
-      <span class="brand-mark" aria-hidden="true">TK</span>
-      <span>Türker</span>
+      <svg class="brand-beanie" aria-hidden="true" viewBox="0 0 40 32" fill="none">
+        <path d="M7 20C7 10.5 12.5 5 20 5C27.5 5 33 10.5 33 20" fill="#2b2b28" stroke="#141414" stroke-width="2.2"/>
+        <path d="M13 7.5V18M20 5.5V18M27 7.5V18" stroke="#141414" stroke-width="1.4" stroke-linecap="round" opacity="0.5"/>
+        <rect x="4.5" y="18" width="31" height="8.5" rx="4" fill="#1e1e1c" stroke="#141414" stroke-width="2.2"/>
+        <rect x="30.5" y="19.5" width="4.5" height="5.5" rx="1.2" fill="#1f3dff"/>
+      </svg>
+      <span>TK</span>
     </a>
 
     <nav id="primaryNav" class="nav-pill nav-pill--links" aria-label="Ana gezinme">
       <a id="navAbout" href="#about" class="nav-link">Hakkında</a>
+      <a id="navCraft" href="#craft" class="nav-link">Yaklaşım</a>
       <a id="navProjects" href="#projects" class="nav-link">Projeler</a>
       <a id="navExperience" href="#experience" class="nav-link">Deneyim</a>
       <a id="navBlog" href="blog.html" class="nav-link">Blog</a>
@@ -39,7 +45,7 @@
     <div class="nav-right-group">
       <div class="nav-pill nav-pill--email">
         <a id="navEmailLink" href="mailto:kivturker@gmail.com" class="nav-email-text">kivturker@gmail.com</a>
-        <button type="button" class="copy-pill-btn" data-copy-email>Kopyala</button>
+        <button type="button" class="gloss gloss--blue copy-pill-btn" data-copy-email>Kopyala</button>
       </div>
 
       <div class="nav-pill nav-pill--utils">
@@ -64,19 +70,25 @@
   </header>
 
   <main>
-    <!-- Hero Stage -->
+    <!-- Hero: Radial Depth-Flying Glyphs + 2D Tip-the-Hat Character + Spring Speech Bubble -->
     <section class="hero-section">
       <div class="hero-glyphs" aria-hidden="true">
-        <span class="glyph">go run .</span>
-        <span class="glyph">200 OK</span>
-        <span class="glyph">YOLOv11</span>
-        <span class="glyph">ws://live</span>
-        <span class="glyph">malloc()</span>
-        <span class="glyph">Kaldi ASR</span>
+        <span class="gl" style="--x:-460px;--y:-190px;--r:-9deg;--t:13s;--d:-1s;">go run .</span>
+        <span class="gl" style="--x:470px;--y:-170px;--r:7deg;--t:12s;--d:-4s;">200 OK</span>
+        <span class="gl" style="--x:-500px;--y:40px;--r:5deg;--t:14s;--d:-7s;">YOLOv11</span>
+        <span class="gl" style="--x:510px;--y:55px;--r:-6deg;--t:11.5s;--d:-2.5s;">ws://live</span>
+        <span class="gl" style="--x:-390px;--y:210px;--r:-4deg;--t:13.5s;--d:-9s;">malloc()</span>
+        <span class="gl" style="--x:410px;--y:200px;--r:8deg;--t:12.5s;--d:-5.5s;">Kaldi ASR</span>
+        <span class="gl" style="--x:-240px;--y:-250px;--r:6deg;--t:15s;--d:-3s;">nginx -t</span>
+        <span class="gl" style="--x:260px;--y:-240px;--r:-7deg;--t:14.5s;--d:-8s;">0x7fff</span>
+        <span class="gl" style="--x:-440px;--y:-75px;--r:-10deg;--t:11s;--d:-6s;">ByteTrack</span>
+        <span class="gl" style="--x:450px;--y:-65px;--r:9deg;--t:13s;--d:-10s;">SELECT *</span>
+        <span class="gl" style="--x:-220px;--y:245px;--r:4deg;--t:12s;--d:-0.5s;">POSIX</span>
+        <span class="gl" style="--x:240px;--y:240px;--r:-5deg;--t:13.8s;--d:-4.8s;">git push</span>
       </div>
 
-      <div class="wrap">
-        <div class="hero-center">
+      <div class="wrap hero-inner">
+        <div class="hero-title-wrap">
           <h1 id="main-content" tabindex="-1" class="display-h1">
             <span id="heroStrong">Sistemler kurar,</span><br>
             <span id="heroMuted" class="display-muted">yapay zekayı canlıya alır &amp; kod yazarım.</span>
@@ -84,55 +96,244 @@
           <p id="heroRole" class="hero-subtitle">Full-Stack Developer &amp; AI Engineer · Bilgisayar Mühendisliği, Erciyes Üniversitesi</p>
         </div>
 
-        <div class="hero-playground">
-          <div class="hero-annotation-row">
-            <div class="hand-note-wrap">
+        <div class="hero-stage">
+          <!-- Left: Handwritten Caveat Note -->
+          <div class="hero-note-col">
+            <div class="hand-note">
               <span id="handNoteText">Türker Kıvılcım, resmi olmak gerekirse</span>
-              <svg class="hand-arrow" aria-hidden="true" viewBox="0 0 36 22">
-                <path d="M2 4 C 12 18, 22 18, 32 14 M26 10 L33 14 L27 19"></path>
+              <svg class="hand-arrow" aria-hidden="true" viewBox="0 0 68 30">
+                <path d="M4 5 C 18 22, 42 25, 62 16 M53 11 L63 16 L55 24"></path>
               </svg>
             </div>
+          </div>
 
-            <button id="speechPill" type="button" class="speech-pill">
-              <span id="speechText">Selam, ben Türker</span>
-              <span id="speechHint" class="speech-hint">Tıkla</span>
+          <!-- Center: 2D Illustrated Developer Portrait with Tip-the-Hat Beanie -->
+          <div id="avatarStage" class="avatar-stage">
+            <svg class="avatar-svg" aria-hidden="true" viewBox="0 0 240 256" fill="none">
+              <defs>
+                <pattern id="stipplePattern" width="6" height="6" patternUnits="userSpaceOnUse">
+                  <circle cx="2" cy="2" r="1.15" fill="currentColor" opacity="0.14"/>
+                </pattern>
+                <linearGradient id="lensTint" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#5d76ff" stop-opacity="0.58"/>
+                  <stop offset="100%" stop-color="#1f3dff" stop-opacity="0.28"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Subtle 2D backdrop circle -->
+              <circle cx="120" cy="142" r="92" fill="url(#stipplePattern)" stroke="var(--line)" stroke-width="2"/>
+
+              <!-- Shoulders / hoodie collar -->
+              <path d="M58 228 C64 196, 86 184, 120 184 C154 184, 176 196, 182 228" fill="var(--tile)" stroke="var(--border-ink)" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M97 187 L120 206 L143 187" stroke="var(--border-ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <!-- Neck -->
+              <rect x="104" y="164" width="32" height="28" rx="12" fill="var(--surface)" stroke="var(--border-ink)" stroke-width="3"/>
+
+              <!-- Ears -->
+              <ellipse cx="64" cy="130" rx="9" ry="14" fill="var(--surface)" stroke="var(--border-ink)" stroke-width="3"/>
+              <ellipse cx="176" cy="130" rx="9" ry="14" fill="var(--surface)" stroke="var(--border-ink)" stroke-width="3"/>
+
+              <!-- Face -->
+              <path d="M68 110 C68 78, 172 78, 172 110 L170 134 C169 162, 148 179, 120 179 C92 179, 71 162, 70 134 Z" fill="var(--surface)" stroke="var(--border-ink)" stroke-width="3.5"/>
+              <!-- Light stipple beard/jaw shading -->
+              <path d="M74 140 C78 164, 96 177, 120 177 C144 177, 162 164, 166 140 C152 150, 88 150, 74 140 Z" fill="url(#stipplePattern)"/>
+
+              <!-- Blue-tinted geometric glasses (deckerj.com homage) -->
+              <g>
+                <rect x="76" y="114" width="38" height="26" rx="9" fill="url(#lensTint)" stroke="var(--border-ink)" stroke-width="3.5"/>
+                <rect x="126" y="114" width="38" height="26" rx="9" fill="url(#lensTint)" stroke="var(--border-ink)" stroke-width="3.5"/>
+                <path d="M114 125 H126" stroke="var(--border-ink)" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M68 122 L76 123 M164 123 L172 122" stroke="var(--border-ink)" stroke-width="3" stroke-linecap="round"/>
+                <!-- Eyes inside glasses -->
+                <circle cx="95" cy="127" r="3.4" fill="var(--border-ink)"/>
+                <circle cx="145" cy="127" r="3.4" fill="var(--border-ink)"/>
+                <!-- Crisp 2D lens glint -->
+                <path d="M83 121 L89 119 M133 121 L139 119" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+              </g>
+
+              <!-- Nose & calm confident smile -->
+              <path d="M120 132 L117 144 L123 145" stroke="var(--border-ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M106 156 Q120 165 134 156" stroke="var(--border-ink)" stroke-width="3" stroke-linecap="round"/>
+
+              <!-- Interactive Tip-the-Hat Ribbed 2D Beanie -->
+              <g class="avatar-hat-group">
+                <path d="M64 102 C64 56, 86 34, 120 34 C154 34, 176 56, 176 102 Z" fill="#292926" stroke="#141414" stroke-width="3.5"/>
+                <path d="M86 46 C82 64, 82 82, 84 96 M103 37 C101 58, 101 80, 102 96 M120 35 V96 M137 37 C139 58, 139 80, 138 96 M154 46 C158 64, 158 82, 156 96" stroke="#141414" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+                <rect x="57" y="88" width="126" height="27" rx="12" fill="#1e1e1c" stroke="#141414" stroke-width="3.5"/>
+                <path d="M74 91 V112 M92 91 V112 M110 91 V112 M128 91 V112 M146 91 V112 M164 91 V112" stroke="#363632" stroke-width="1.8" stroke-linecap="round"/>
+                <!-- Signature Electric-Blue Side Label -->
+                <rect x="176" y="94" width="11" height="15" rx="3" fill="#1f3dff" stroke="#141414" stroke-width="2"/>
+              </g>
+            </svg>
+            <button id="hatTrigger" type="button" class="hat-trigger" aria-label="Bereyi salla"></button>
+          </div>
+
+          <!-- Right: Asymmetric Spring Speech Pill + Mono Sub-Badge -->
+          <div class="hero-speech-col">
+            <button id="speechPill" type="button" class="hero-hi">
+              <span id="speechText" class="hi-text-swap">Selam, ben Türker</span>
+              <svg class="wave-hand" aria-hidden="true" viewBox="0 0 28 28" fill="none">
+                <path d="M11 5.5a1.8 1.8 0 0 1 3.6 0V13M14.6 4.5a1.8 1.8 0 0 1 3.6 0V13M18.2 6.5a1.8 1.8 0 0 1 3.6 0V16c0 4.8-3.4 8-8 8-3.6 0-6.2-1.8-7.8-4.7l-2.3-4a1.75 1.75 0 0 1 3-1.8L8.4 16V8.5a1.8 1.8 0 0 1 3.6 0V13" fill="#4660ff" stroke="#141414" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
             </button>
+            <span id="speechSub" class="hi-sub">Kayseri, TR · tıkla</span>
           </div>
-
-          <div class="hero-window">
-            <div class="hero-window-bar">
-              <span class="window-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-              <span id="heroTerminalTitle" class="window-title">turker@kayseri — ~/systems</span>
-              <span aria-hidden="true" style="width: 42px;"></span>
-            </div>
-            <div class="hero-window-body dot-stage">
-              <div id="heroTerminalLines" class="terminal-lines"></div>
-              <div id="heroStickers" class="hero-stickers"></div>
-            </div>
-          </div>
-
-          <div id="heroCtas" class="hero-cta-row"></div>
         </div>
+
+        <div id="heroCtas" class="hero-cta-row"></div>
       </div>
     </section>
 
-    <!-- About & Engineering Craft -->
-    <section id="about" class="section-band section-band--tinted">
+    <!-- Expressive Scroll-Lit Big Display Bio with Inline Glossy 2D Pills -->
+    <section id="about" class="bio-section">
+      <div class="wrap">
+        <div id="orgChipsRow" class="org-chips-row"></div>
+
+        <h2 class="bio-display">
+          <span class="bio-line">
+            <span id="bio1a">Sistemlerin altını</span>
+            <span id="bioPill1" class="vt gloss gloss--blue" style="--vr:-3deg;">anlar</span>
+            <span id="bio1b">&amp; backend kurar,</span>
+          </span>
+          <span class="bio-line">
+            <span id="bio2a">yapay zekayı</span>
+            <span id="bioPill2" class="vt gloss gloss--pink" style="--vr:2deg;">eğitir</span>
+            <span id="bio2b">ve gerçek sunucuda</span>
+          </span>
+          <span class="bio-line">
+            <span id="bioPill3" class="vt gloss gloss--lime" style="--vr:-2deg;">canlıya alırım</span>
+            <span id="bio3b">—</span>
+            <span id="bioPill4" class="vt vt--outlined" style="--vr:2.2deg;">7/24</span>
+            <span id="bio3c">çalışan kodla.</span>
+          </span>
+        </h2>
+
+        <div id="bioProse" class="bio-prose"></div>
+      </div>
+    </section>
+
+    <!-- 2x2 Interactive 2D Craft Bento (deckerj.com #ai + #play in Pure 2D!) -->
+    <section id="craft" class="section-band">
       <div class="wrap">
         <div class="section-head-split">
-          <h2 class="display-h2">
-            <span id="aboutStrong">Soyutlamaların altını,</span><br>
-            <span id="aboutMuted" class="display-muted">çalışan sistemlerle birleştiririm.</span>
-          </h2>
+          <div>
+            <h2 class="display-h2">
+              <span id="craftStrong">Kod, mimari</span><br>
+              <span id="craftMuted" class="display-muted">&amp; gerçek sistemler.</span>
+            </h2>
+            <p id="craftSubtitle" class="section-sub"></p>
+          </div>
         </div>
 
-        <div id="aboutStatement" class="about-statement"></div>
-        <div id="craftGrid" class="craft-grid"></div>
+        <div class="craft-bento-grid">
+          <!-- Card 01: Interactive 4-Stage Pipeline Window -->
+          <article class="bento-tile craft-tile">
+            <div class="craft-stage">
+              <span id="c1Kick" class="kick" style="--kr:-3deg;">Python · Django · Nginx</span>
+              <div id="pipeWin" class="pipe-win" data-stage="0">
+                <div class="pipe-win-head">
+                  <span class="pipe-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span id="pipeWinTitle">gate_cam_01 · rtsp</span>
+                  <span aria-hidden="true" style="width: 30px;"></span>
+                </div>
+                <div id="pipeWinBody" class="pipe-win-body"></div>
+              </div>
+              <div id="pipeStagePills" class="stage-pills"></div>
+            </div>
+            <div class="craft-cap">
+              <div>
+                <h3 id="c1Title">Kameradan canlı yayına.</h3>
+                <p id="c1Desc"></p>
+              </div>
+              <span class="craft-num">01</span>
+            </div>
+          </article>
+
+          <!-- Card 02: Pure 2D Inline Icon Typography + Working 2D Switch -->
+          <article class="bento-tile craft-tile">
+            <div id="pureStage" class="craft-stage dot-stage">
+              <span id="c2Kick" class="kick kick--lime" style="--kr:2deg;">Saf 2D · 60fps</span>
+              <p class="pure-sentence">
+                <span id="pureA">Her</span>
+                <span class="inline-2d-badge" aria-hidden="true">
+                  <svg width="36" height="30" viewBox="0 0 36 30" fill="none">
+                    <rect x="2" y="2" width="32" height="24" rx="7" fill="#141414" stroke="#141414" stroke-width="2"/>
+                    <path d="M9 11l5 4-5 4M17 19h8" stroke="#aadf37" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span id="pureB">piksel ve</span>
+                <button id="pureSwitch" type="button" role="switch" aria-checked="true" class="mini-2d-switch" aria-label="2D zemin deseni anahtarı">
+                  <span class="mini-2d-knob"></span>
+                </button>
+                <span id="pureC">bileşen</span>
+                <span class="inline-2d-badge" aria-hidden="true">
+                  <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <rect x="7" y="7" width="18" height="18" rx="5" fill="#1f3dff" stroke="#141414" stroke-width="2"/>
+                    <path d="M12 2v5M20 2v5M12 25v5M20 25v5M2 12h5M2 20h5M25 12h5M25 20h5" stroke="#141414" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <span id="pureD">saf kodla.</span>
+              </p>
+              <div id="pureCaption" class="pure-caption">0 bundler · 0 ağır 3D · 60fps saf HTML/CSS/JS</div>
+            </div>
+            <div class="craft-cap">
+              <div>
+                <h3 id="c2Title">2D, saf kodla.</h3>
+                <p id="c2Desc"></p>
+              </div>
+              <span class="craft-num">02</span>
+            </div>
+          </article>
+
+          <!-- Card 03: Press-and-Hold "Hold to Deploy" -->
+          <article class="bento-tile craft-tile">
+            <div id="holdStage" class="craft-stage dot-stage hold-stage">
+              <span id="c3Kick" class="kick kick--pink" style="--kr:-2.5deg;">Dokunsal · JS</span>
+              <div class="hold-rings" aria-hidden="true"></div>
+              <div id="holdBurst" class="hold-burst" aria-live="polite"></div>
+              <button id="holdBtn" type="button" class="gloss gloss--dark hold-btn">
+                <span class="hold-fill" aria-hidden="true"></span>
+                <span id="holdLabel" class="hold-label">↑ Basılı tut · Deploy</span>
+              </button>
+              <div id="holdHint" class="hold-hint">basılı tut (veya Space), sistem tepki versin</div>
+            </div>
+            <div class="craft-cap">
+              <div>
+                <h3 id="c3Title">Hissedilen arayüzler.</h3>
+                <p id="c3Desc"></p>
+              </div>
+              <span class="craft-num">03</span>
+            </div>
+          </article>
+
+          <!-- Card 04: 2D Stack Knolling & Auto Layout -->
+          <article class="bento-tile craft-tile">
+            <div id="knollStage" class="craft-stage dot-stage knoll-stage">
+              <span id="c4Kick" class="kick" style="--kr:-2deg;">Yığın · Oyun Alanı</span>
+              <div class="knoll-head">
+                <button id="autoLayoutBtn" type="button" class="auto-layout-btn" aria-pressed="false">
+                  <span id="autoLayoutLabel">Auto layout</span>
+                  <span class="al-track" aria-hidden="true"><span class="al-dot"></span></span>
+                </button>
+              </div>
+              <div id="knollBoard" class="knoll-board"></div>
+              <div class="knoll-measure">|— 10px —| 4 cols · auto layout</div>
+            </div>
+            <div class="craft-cap">
+              <div>
+                <h3 id="c4Title">Her şey yerli yerinde.</h3>
+                <p id="c4Desc"></p>
+              </div>
+              <span class="craft-num">04</span>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- Selected Projects Bento -->
-    <section id="projects" class="section-band">
+    <!-- Selected Projects Bento (Dark Flagship Card + White Double-Bezel Cards) -->
+    <section id="projects" class="section-band section-band--tinted">
       <div class="wrap">
         <div class="section-head-split">
           <div>
@@ -150,7 +351,7 @@
     </section>
 
     <!-- Experience & Communities Bento -->
-    <section id="experience" class="section-band section-band--tinted">
+    <section id="experience" class="section-band">
       <div class="wrap">
         <div class="section-head-split">
           <h2 class="display-h2">
@@ -165,7 +366,7 @@
     </section>
 
     <!-- Credentials, Honors & Tech Stack Bento -->
-    <section id="credentials" class="section-band">
+    <section id="credentials" class="section-band section-band--tinted">
       <div class="wrap">
         <div class="section-head-split">
           <h2 class="display-h2">
@@ -191,12 +392,12 @@
             </div>
 
             <div class="bento-tile">
-              <div class="bento-stage edu-lang-grid">
+              <div class="bento-stage">
                 <div>
                   <span id="eduLabel" class="bento-label">Eğitim</span>
                   <div id="eduBlock"></div>
                 </div>
-                <div style="padding-top: 0.9rem; border-top: 1px solid var(--line);">
+                <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line);">
                   <span id="langLabel" class="bento-label">Diller</span>
                   <ul id="langList" class="honor-list"></ul>
                 </div>
@@ -208,7 +409,7 @@
     </section>
 
     <!-- Writing / Technical Notes Preview -->
-    <section id="writing" class="section-band section-band--tinted">
+    <section id="writing" class="section-band">
       <div class="wrap">
         <div class="section-head-split">
           <h2 class="display-h2">
@@ -223,40 +424,86 @@
     </section>
   </main>
 
-  <!-- Full-Bleed Electric Blue Contact Footer -->
+  <!-- Full-Bleed Electric Blue Footer (3 Timezone Cards + Bouncing Giant Wordmark) -->
   <footer id="contact" class="contact-footer">
     <div class="wrap">
-      <div class="footer-top-grid">
-        <div>
-          <h2 class="footer-heading">
-            <span id="footerHeadingStrong">Birlikte iyi bir şey</span><br>
-            <span id="footerHeadingMuted" class="footer-heading-muted">inşa edelim.</span>
-          </h2>
-          <p id="footerContactText" class="footer-contact-text"></p>
-          <div class="footer-pills">
-            <a id="footerEmailBtn" href="mailto:kivturker@gmail.com" class="footer-pill-btn">kivturker@gmail.com</a>
-            <button type="button" class="footer-pill-btn footer-pill-btn--lime" data-copy-email>Kopyala</button>
-            <a id="footerGithub" href="https://github.com/turkerkiv" target="_blank" rel="noopener noreferrer" class="footer-pill-btn">GitHub ↗</a>
-            <a id="footerLinkedin" href="https://linkedin.com/in/turkerkiv" target="_blank" rel="noopener noreferrer" class="footer-pill-btn">LinkedIn ↗</a>
-            <a id="footerCv" href="Turker_Kivilcim_Ozgecmis_TR.pdf" target="_blank" rel="noopener noreferrer" class="footer-pill-btn">Özgeçmiş (PDF) ↗</a>
+      <div>
+        <h2 class="footer-heading">
+          <span id="footerHeadingStrong">Birlikte iyi bir şey</span><br>
+          <span id="footerHeadingMuted" class="footer-heading-muted">inşa edelim.</span>
+        </h2>
+        <p id="footerContactText" class="footer-contact-text"></p>
+      </div>
+
+      <!-- 3-City Live Timezone Cards -->
+      <div class="tz-grid">
+        <div class="tz-card tz-card--home" data-tz="Europe/Istanbul" style="--kr:-1.5deg;">
+          <span id="tzHomeBadge" class="tz-home-badge">ana üs</span>
+          <div class="tz-top">
+            <span>Kayseri</span>
+            <span>UTC+3</span>
+          </div>
+          <div class="tz-time" data-tz-time>--:--</div>
+          <div class="tz-bar" aria-hidden="true">
+            <span class="tz-work"></span>
+            <span class="tz-now" data-tz-now></span>
           </div>
         </div>
 
-        <div class="clock-card">
-          <div class="clock-top">
-            <span id="clockCity">Kayseri, TR</span>
-            <span id="clockZone">UTC+3 · Yerel Saat</span>
+        <div class="tz-card" data-tz="Europe/London" style="--kr:1.2deg;">
+          <div class="tz-top">
+            <span>London</span>
+            <span>UTC+0</span>
           </div>
-          <div id="kayseriClockTime" class="clock-time">--:--:--</div>
-          <div class="clock-status" id="clockStatus">Hibrit &amp; Uzaktan · Açık</div>
+          <div class="tz-time" data-tz-time>--:--</div>
+          <div class="tz-bar" aria-hidden="true">
+            <span class="tz-work"></span>
+            <span class="tz-now" data-tz-now></span>
+          </div>
+        </div>
+
+        <div class="tz-card" data-tz="America/New_York" style="--kr:-1deg;">
+          <div class="tz-top">
+            <span>New York</span>
+            <span>UTC-5</span>
+          </div>
+          <div class="tz-time" data-tz-time>--:--</div>
+          <div class="tz-bar" aria-hidden="true">
+            <span class="tz-work"></span>
+            <span class="tz-now" data-tz-now></span>
+          </div>
         </div>
       </div>
 
-      <div id="footerWordmark" class="footer-wordmark" aria-hidden="true">Türker Kıvılcım</div>
+      <div class="tz-overlap-wrap">
+        <span id="tzOverlapPill" class="tz-overlap-pill">✦ ortak çalışma penceresi · 15:00–18:00 Kayseri</span>
+      </div>
+
+      <div class="footer-actions-row">
+        <div class="footer-pills">
+          <a id="footerEmailBtn" href="mailto:kivturker@gmail.com" class="footer-pill-btn" style="--fr:-1.2deg;">kivturker@gmail.com</a>
+          <button type="button" class="gloss gloss--lime footer-top-btn" data-copy-email>Kopyala</button>
+          <a id="footerGithub" href="https://github.com/turkerkiv" target="_blank" rel="noopener noreferrer" class="footer-pill-btn" style="--fr:1.4deg;">GitHub ↗</a>
+          <a id="footerLinkedin" href="https://linkedin.com/in/turkerkiv" target="_blank" rel="noopener noreferrer" class="footer-pill-btn" style="--fr:-1deg;">LinkedIn ↗</a>
+          <a id="footerCv" href="Turker_Kivilcim_Ozgecmis_TR.pdf" target="_blank" rel="noopener noreferrer" class="footer-pill-btn" style="--fr:1deg;">Özgeçmiş (PDF) ↗</a>
+        </div>
+
+        <a id="backToTopLink" href="#top" class="gloss gloss--light footer-top-btn">↑ Başa dön</a>
+      </div>
+
+      <!-- Giant Interactive Wordmark with 2D Beanie -->
+      <div class="footer-wordmark-wrap" aria-hidden="true">
+        <svg class="footer-wordmark-hat" viewBox="0 0 60 44" fill="none">
+          <path d="M10 29C10 14 18 6 30 6C42 6 50 14 50 29" fill="#2b2b28" stroke="#141414" stroke-width="3"/>
+          <rect x="6" y="25" width="48" height="12" rx="6" fill="#1e1e1c" stroke="#141414" stroke-width="3"/>
+          <rect x="49" y="27" width="6" height="8" rx="1.5" fill="#aadf37" stroke="#141414" stroke-width="1.5"/>
+        </svg>
+        <div id="footerWordmark" class="footer-wordmark">Türker Kıvılcım</div>
+      </div>
 
       <div class="footer-bottom-bar">
-        <span>© <span id="footerYear">2026</span> <span id="footerNote">Türker Kıvılcım · Saf HTML/CSS/JS</span></span>
-        <a id="backToTopLink" href="#top">↑ Başa dön</a>
+        <span>© <span id="footerYear">2026</span> <span id="footerNote">Türker Kıvılcım · Saf 2D HTML/CSS/JS</span></span>
+        <span>Kayseri, TR</span>
       </div>
     </div>
   </footer>

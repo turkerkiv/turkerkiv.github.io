@@ -259,7 +259,7 @@ async function renderBlogPost(container, slug, lang) {
         "div",
         { className: "article-eyebrow" },
         createEl("span", {
-          className: "sticker sticker--lime",
+          className: "kick kick--lime",
           text: `${formatDate(post.date, lang)}${rt ? ` · ${rt}` : ""}`
         })
       ),

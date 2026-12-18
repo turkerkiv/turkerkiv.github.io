@@ -1,4 +1,4 @@
-/* Shared utilities: theme toggle, bilingual TR/EN state, email copy, live clock, safe HTML insertion */
+/* Shared utilities: theme toggle, bilingual TR/EN state, email copy, 3-city live clocks, safe HTML */
 
 const THEME_KEY = "color-scheme";
 const LANG_KEY = "site-lang";
@@ -129,7 +129,7 @@ export function initLangToggle() {
   });
 }
 
-/* ---------------- Email Copy Buttons & Live Kayseri Clock ---------------- */
+/* ---------------- Email Copy Buttons ---------------- */
 
 let copyEmailBound = false;
 
@@ -139,11 +139,10 @@ export function wireEmailCopy(email, getLabels) {
 
   document.querySelectorAll("[data-copy-email]").forEach((btn) => {
     btn.addEventListener("click", async () => {
-      const { copy, copied } = getLabels();
+      const { copied } = getLabels();
       try {
         await navigator.clipboard.writeText(email);
       } catch {
-        // fallback if clipboard blocked
         window.location.href = `mailto:${email}`;
         return;
       }
@@ -157,30 +156,61 @@ export function wireEmailCopy(email, getLabels) {
   });
 }
 
-let clockTimer = null;
+/* ---------------- 3-City Live Timezone Clocks & Workday Bars ---------------- */
+
+let tzTimer = null;
 
 export function initKayseriClock() {
-  const timeEl = document.getElementById("kayseriClockTime");
-  if (!timeEl) return;
+  const cards = Array.from(document.querySelectorAll("[data-tz]"));
+  if (!cards.length) return;
 
-  const fmt = new Intl.DateTimeFormat("tr-TR", {
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    hour12: false,
-    timeZone: "Europe/Istanbul"
-  });
+  const update = () => {
+    const now = new Date();
+    for (const card of cards) {
+      const tz = card.getAttribute("data-tz");
+      const timeEl = card.querySelector("[data-tz-time]");
+      const nowMarker = card.querySelector("[data-tz-now]");
 
-  const tick = () => {
-    timeEl.textContent = fmt.format(new Date());
+      const parts = new Intl.DateTimeFormat("en-GB", {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+        timeZone: tz
+      }).formatToParts(now);
+
+      const hh = Number(parts.find((p) => p.type === "hour")?.value ?? 0);
+      const mm = Number(parts.find((p) => p.type === "minute")?.value ?? 0);
+
+      if (timeEl) {
+        timeEl.textContent = `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
+      }
+      if (nowMarker) {
+        const pct = ((hh * 60 + mm) / 1440) * 100;
+        nowMarker.style.setProperty("--now-pct", `${pct.toFixed(1)}%`);
+      }
+    }
   };
 
-  tick();
-  if (clockTimer) clearInterval(clockTimer);
-  clockTimer = setInterval(tick, 1000);
+  update();
+  if (tzTimer) clearInterval(tzTimer);
+  tzTimer = setInterval(update, 15000);
 }
 
 /* ---------------- Shared Chrome Translation ---------------- */
+
+function renderWordmark(el, name) {
+  if (!el || el.dataset.renderedName === name) return;
+  el.dataset.renderedName = name;
+  const nodes = [];
+  for (const ch of name) {
+    if (ch === " ") {
+      nodes.push(createEl("span", { className: "fw-space" }));
+    } else {
+      nodes.push(createEl("span", { className: "fw-ch", text: ch }));
+    }
+  }
+  el.replaceChildren(...nodes);
+}
 
 export function applyChromeTranslations(uiData, profileData, lang) {
   const t = pickLang(uiData, lang);
@@ -193,6 +223,7 @@ export function applyChromeTranslations(uiData, profileData, lang) {
 
   setText("skipLink", t.nav.skipToContent);
   setText("navAbout", t.nav.about);
+  setText("navCraft", t.nav.craft);
   setText("navProjects", t.nav.projects);
   setText("navExperience", t.nav.experience);
   setText("navBlog", t.nav.blog);
@@ -227,17 +258,16 @@ export function applyChromeTranslations(uiData, profileData, lang) {
     yearEl.textContent = String(new Date().getFullYear());
   }
 
-  // Shared electric blue footer labels (if present)
+  // Electric blue footer translations
   setText("footerHeadingStrong", t.sections.contactStrong);
   setText("footerHeadingMuted", t.sections.contactMuted);
-  setText("clockCity", t.labels.clockCity);
-  setText("clockZone", t.labels.clockZone);
-  setText("clockStatus", t.labels.availability);
+  setText("tzHomeBadge", t.labels.homeBase);
+  setText("tzOverlapPill", t.labels.overlapBadge);
 
   if (profileData) {
     const prof = pickLang(profileData, lang);
     setText("footerContactText", prof.contact);
-    setText("footerWordmark", profileData.name);
+    renderWordmark(document.getElementById("footerWordmark"), profileData.name);
 
     const footerEmailBtn = document.getElementById("footerEmailBtn");
     if (footerEmailBtn) {

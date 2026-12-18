@@ -51,7 +51,7 @@ function renderProjectIndex(container, lang) {
               createEl(
                 "div",
                 { className: "project-card-top" },
-                createEl("span", { className: "sticker", text: p.category }),
+                createEl("span", { className: "kick", text: p.category }),
                 createEl("span", { className: "project-card-year", text: project.year })
               ),
               createEl("h2", { className: "project-card-title", text: p.title }),
@@ -193,7 +193,7 @@ function renderProjectDetail(lang) {
     createEl(
       "div",
       { className: "article-eyebrow" },
-      createEl("span", { className: "sticker sticker--blue", text: p.category })
+      createEl("span", { className: "kick kick--blue", text: p.category })
     ),
     createEl("h1", {
       id: "main-content",
