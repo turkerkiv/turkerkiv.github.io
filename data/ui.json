@@ -1,35 +1,98 @@
 {
   "tr": {
     "meta": {
-      "homeTitle": "Türker Kıvılcım — Yazılım Geliştirici & Yapay Zeka Mühendisi",
-      "homeDesc": "Türker Kıvılcım'ın kişisel portfolyosu ve teknik blogu. Backend mimarileri, bilgisayarlı görü, düşük seviyeli sistem programlama ve Ar-Ge projeleri.",
+      "homeTitle": "Türker Kıvılcım — Full-Stack Developer & AI Engineer",
+      "homeDesc": "Türker Kıvılcım — Backend mimarileri, gerçek zamanlı görüntü işleme, düşük seviyeli sistem programlama ve teknik yazılar.",
       "projectTitle": "Proje İncelemesi — Türker Kıvılcım",
       "blogTitle": "Blog & Teknik Notlar — Türker Kıvılcım"
     },
     "nav": {
       "skipToContent": "Ana içeriğe geç",
       "navLabel": "Ana gezinme",
-      "experience": "Deneyim",
+      "about": "Hakkında",
       "projects": "Projeler",
+      "experience": "Deneyim",
       "blog": "Blog",
       "contact": "İletişim",
+      "copy": "Kopyala",
+      "copied": "Kopyalandı!",
       "switchToDark": "Koyu temaya geç",
       "switchToLight": "Açık temaya geç",
       "langSwitchLabel": "Switch language to English",
       "backToTop": "↑ Başa dön"
     },
+    "hero": {
+      "headlineStrong": "Sistemler kurar,",
+      "headlineMuted": "yapay zekayı canlıya alır & kod yazarım.",
+      "handNote": "Türker Kıvılcım, resmi olmak gerekirse",
+      "greetings": [
+        "Selam, ben Türker",
+        "Şu an Linux + C + Go",
+        "250ms altı canlı YOLO",
+        "Kahve → kod → deploy"
+      ],
+      "greetHint": "Tıkla",
+      "badges": [
+        { "text": "Canlıda · Erciyes Üniv.", "tone": "lime" },
+        { "text": "TÜBİTAK 2209-A", "tone": "blue" },
+        { "text": "TEKNOFEST 1.si · 96/100", "tone": "pink" },
+        { "text": "C / Linux / Go / .NET", "tone": "neutral" }
+      ],
+      "terminalTitle": "turker@kayseri — ~/systems",
+      "terminalLines": [
+        "$ status --current",
+        "→ Full-stack AI Engineer @ Erciyes Üniv. BİDB (Canlı Sistem)",
+        "$ stack --primary",
+        "→ .NET · Python · Go · C · React · YOLO · Kaldi · PostgreSQL",
+        "$ open-to",
+        "→ Backend / AI mühendisliği · Hibrit & Uzaktan"
+      ]
+    },
+    "aboutStrip": {
+      "headingStrong": "Soyutlamaların altını,",
+      "headingMuted": "çalışan sistemlerle birleştiririm.",
+      "principles": [
+        {
+          "no": "01",
+          "tag": "anla",
+          "tone": "pink",
+          "title": "Ezber değil, temel mantık.",
+          "desc": "Bellek yönetimi, ağ katmanları ve işletim sistemi dinamiklerini doğrudan C ve Linux üzerinde yazarak öğreniyorum."
+        },
+        {
+          "no": "02",
+          "tag": "üret",
+          "tone": "blue",
+          "title": "Prototipten canlı sunucuya.",
+          "desc": "Modeli sadece notebook'ta bırakmam; veri setinden WebSocket yayınına, Nginx ve Linux sunucuya kadar uçtan uca taşırım."
+        },
+        {
+          "no": "03",
+          "tag": "ölç",
+          "tone": "lime",
+          "title": "Sade, hızlı, ölçülebilir.",
+          "desc": "Gecikmeyi 250ms altına çekmek, bellek sızıntısını sıfırlamak ve gerçekten kullanılan mühendislik çözümleri üretmek önceliğim."
+        }
+      ]
+    },
     "sections": {
-      "experience": "Deneyim",
-      "communities": "Topluluk & Gönüllü Roller",
-      "projects": "Projeler",
-      "projectsLead": "Mimari kararları, teknik zorlukları ve sonuçları incelemek için bir proje seçin.",
-      "credentials": "Eğitim, Başarılar & Diller",
+      "projectsStrong": "Seçili",
+      "projectsMuted": "projeler.",
+      "projectsLead": "Mimari katmanları, teknik zorlukları ve sonuçları okumak için herhangi bir projeye tıkla.",
+      "experienceStrong": "Deneyim",
+      "experienceMuted": "& topluluklar.",
+      "workTab": "İş Deneyimi",
+      "commTab": "Topluluk & Gönüllü",
+      "credentialsStrong": "Eğitim, ödüller",
+      "credentialsMuted": "& yetkinlikler.",
       "education": "Eğitim",
       "honors": "Başarılar & Ödüller",
       "languages": "Diller",
-      "skills": "Teknik Yetkinlikler",
-      "writing": "Son Yazılar",
-      "contact": "İletişim"
+      "skills": "Teknik Yığın",
+      "writingStrong": "Teknik",
+      "writingMuted": "notlar.",
+      "contactStrong": "Birlikte iyi bir şey",
+      "contactMuted": "inşa edelim."
     },
     "projectCategories": [
       { "key": "all", "label": "Tümü" },
@@ -39,6 +102,9 @@
     ],
     "labels": {
       "cv": "Özgeçmiş (PDF)",
+      "readCaseStudy": "İncele",
+      "featuredBadge": "Canlıda Aktif",
+      "pipelineLabel": "Canlı mimari akışı",
       "backHome": "Ana sayfaya dön",
       "backToProjects": "Tüm projeler",
       "backToBlog": "Tüm yazılara dön",
@@ -54,6 +120,9 @@
       "copiedCode": "Kopyalandı",
       "notFoundTitle": "İçerik bulunamadı",
       "notFoundDesc": "Aradığınız sayfa taşınmış veya kaldırılmış olabilir.",
+      "clockCity": "Kayseri, TR",
+      "clockZone": "UTC+3 · Yerel Saat",
+      "availability": "Hibrit & Uzaktan · Açık",
       "project": {
         "role": "Rol",
         "period": "Dönem",
@@ -68,44 +137,108 @@
       }
     },
     "blogPage": {
-      "title": "Blog & Teknik Notlar",
+      "titleStrong": "Blog &",
+      "titleMuted": "teknik notlar.",
       "subtitle": "Backend mimarileri, gerçek zamanlı görüntü işleme, akustik modelleme ve düşük seviyeli sistemler üzerine çalışma notları."
     },
     "footer": {
-      "note": "Türker Kıvılcım · Sade statik HTML/CSS/JS"
+      "note": "Türker Kıvılcım · Saf HTML/CSS/JS"
     }
   },
   "en": {
     "meta": {
-      "homeTitle": "Türker Kıvılcım — Software Developer & AI Engineer",
-      "homeDesc": "Personal portfolio and engineering notes of Türker Kıvılcım. Backend architecture, computer vision, low-level systems programming, and R&D projects.",
+      "homeTitle": "Türker Kıvılcım — Full-Stack Developer & AI Engineer",
+      "homeDesc": "Türker Kıvılcım — Backend architecture, real-time computer vision, low-level systems programming, and engineering notes.",
       "projectTitle": "Project Case Study — Türker Kıvılcım",
       "blogTitle": "Writing & Engineering Notes — Türker Kıvılcım"
     },
     "nav": {
       "skipToContent": "Skip to main content",
       "navLabel": "Primary navigation",
-      "experience": "Experience",
+      "about": "About",
       "projects": "Projects",
+      "experience": "Experience",
       "blog": "Blog",
       "contact": "Contact",
+      "copy": "Copy",
+      "copied": "Copied!",
       "switchToDark": "Switch to dark theme",
       "switchToLight": "Switch to light theme",
       "langSwitchLabel": "Dili Türkçeye çevir",
       "backToTop": "↑ Back to top"
     },
+    "hero": {
+      "headlineStrong": "I build backends,",
+      "headlineMuted": "ship live AI & write systems code.",
+      "handNote": "Türker Kıvılcım, if we're being formal",
+      "greetings": [
+        "Hi, I'm Türker",
+        "Currently: Linux + C + Go",
+        "Sub-250ms live YOLO",
+        "Coffee → code → deploy"
+      ],
+      "greetHint": "Click me",
+      "badges": [
+        { "text": "Live · Erciyes Univ.", "tone": "lime" },
+        { "text": "TÜBİTAK 2209-A", "tone": "blue" },
+        { "text": "TEKNOFEST 1st · 96/100", "tone": "pink" },
+        { "text": "C / Linux / Go / .NET", "tone": "neutral" }
+      ],
+      "terminalTitle": "turker@kayseri — ~/systems",
+      "terminalLines": [
+        "$ status --current",
+        "→ Full-stack AI Engineer @ Erciyes Univ. IT Directorate (Production)",
+        "$ stack --primary",
+        "→ .NET · Python · Go · C · React · YOLO · Kaldi · PostgreSQL",
+        "$ open-to",
+        "→ Backend / AI Engineering · Hybrid & Remote"
+      ]
+    },
+    "aboutStrip": {
+      "headingStrong": "Understanding the layers below,",
+      "headingMuted": "shipping systems that hold up.",
+      "principles": [
+        {
+          "no": "01",
+          "tag": "understand",
+          "tone": "pink",
+          "title": "First principles over frameworks.",
+          "desc": "I study memory allocators, networking, and OS internals directly in C and Linux so backend abstractions never feel like magic."
+        },
+        {
+          "no": "02",
+          "tag": "ship",
+          "tone": "blue",
+          "title": "From notebook to production.",
+          "desc": "Models don't stop at validation metrics—I own the dataset, inference worker, WebSocket feed, Nginx config, and Linux VM rollout."
+        },
+        {
+          "no": "03",
+          "tag": "measure",
+          "tone": "lime",
+          "title": "Fast, clean, measurable.",
+          "desc": "Cutting live latency under 250ms, eliminating memory leaks, and shipping reliable software people actually depend on."
+        }
+      ]
+    },
     "sections": {
-      "experience": "Experience",
-      "communities": "Communities & Volunteering",
-      "projects": "Projects",
-      "projectsLead": "Select any project for architectural breakdown, trade-offs, and technical outcomes.",
-      "credentials": "Education, Honors & Languages",
+      "projectsStrong": "Selected",
+      "projectsMuted": "projects.",
+      "projectsLead": "Click any project to read the architecture breakdown, technical trade-offs, and results.",
+      "experienceStrong": "Experience",
+      "experienceMuted": "& communities.",
+      "workTab": "Work Experience",
+      "commTab": "Communities & Volunteering",
+      "credentialsStrong": "Education, honors",
+      "credentialsMuted": "& stack.",
       "education": "Education",
       "honors": "Honors & Awards",
       "languages": "Languages",
-      "skills": "Technical Skills",
-      "writing": "Recent Writing",
-      "contact": "Contact"
+      "skills": "Tech Stack",
+      "writingStrong": "Engineering",
+      "writingMuted": "notes.",
+      "contactStrong": "Let's build something",
+      "contactMuted": "that actually works."
     },
     "projectCategories": [
       { "key": "all", "label": "All" },
@@ -115,6 +248,9 @@
     ],
     "labels": {
       "cv": "Resume (PDF)",
+      "readCaseStudy": "Read case study",
+      "featuredBadge": "Live in Production",
+      "pipelineLabel": "Production pipeline",
       "backHome": "Back to home",
       "backToProjects": "All projects",
       "backToBlog": "Back to all posts",
@@ -130,6 +266,9 @@
       "copiedCode": "Copied",
       "notFoundTitle": "Content not found",
       "notFoundDesc": "The page you are looking for may have been moved or removed.",
+      "clockCity": "Kayseri, TR",
+      "clockZone": "UTC+3 · Local Time",
+      "availability": "Hybrid & Remote · Open",
       "project": {
         "role": "Role",
         "period": "Period",
@@ -144,11 +283,12 @@
       }
     },
     "blogPage": {
-      "title": "Writing & Engineering Notes",
+      "titleStrong": "Writing &",
+      "titleMuted": "engineering notes.",
       "subtitle": "Working notes on backend architecture, real-time computer vision, acoustic modeling, and low-level systems."
     },
     "footer": {
-      "note": "Türker Kıvılcım · Plain static HTML/CSS/JS"
+      "note": "Türker Kıvılcım · Plain HTML/CSS/JS"
     }
   }
 }

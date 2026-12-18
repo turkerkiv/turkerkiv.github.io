@@ -1,4 +1,4 @@
-/* Shared utilities: theme toggle, bilingual TR/EN state, data loading, safe HTML insertion */
+/* Shared utilities: theme toggle, bilingual TR/EN state, email copy, live clock, safe HTML insertion */
 
 const THEME_KEY = "color-scheme";
 const LANG_KEY = "site-lang";
@@ -15,6 +15,11 @@ export function loadJSON(url) {
     jsonCache.set(url, promise);
   }
   return jsonCache.get(url);
+}
+
+export function pickLang(obj, lang) {
+  if (!obj || typeof obj !== "object") return obj;
+  return obj[lang] ?? obj.tr ?? obj.en;
 }
 
 /* ---------------- Theme Management (Modern Web Guidance) ---------------- */
@@ -124,14 +129,60 @@ export function initLangToggle() {
   });
 }
 
-export function pickLang(obj, lang) {
-  if (!obj || typeof obj !== "object") return obj;
-  return obj[lang] ?? obj.tr ?? obj.en;
+/* ---------------- Email Copy Buttons & Live Kayseri Clock ---------------- */
+
+let copyEmailBound = false;
+
+export function wireEmailCopy(email, getLabels) {
+  if (copyEmailBound) return;
+  copyEmailBound = true;
+
+  document.querySelectorAll("[data-copy-email]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const { copy, copied } = getLabels();
+      try {
+        await navigator.clipboard.writeText(email);
+      } catch {
+        // fallback if clipboard blocked
+        window.location.href = `mailto:${email}`;
+        return;
+      }
+      btn.textContent = copied;
+      btn.classList.add("is-copied");
+      setTimeout(() => {
+        btn.textContent = getLabels().copy;
+        btn.classList.remove("is-copied");
+      }, 1700);
+    });
+  });
+}
+
+let clockTimer = null;
+
+export function initKayseriClock() {
+  const timeEl = document.getElementById("kayseriClockTime");
+  if (!timeEl) return;
+
+  const fmt = new Intl.DateTimeFormat("tr-TR", {
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: false,
+    timeZone: "Europe/Istanbul"
+  });
+
+  const tick = () => {
+    timeEl.textContent = fmt.format(new Date());
+  };
+
+  tick();
+  if (clockTimer) clearInterval(clockTimer);
+  clockTimer = setInterval(tick, 1000);
 }
 
 /* ---------------- Shared Chrome Translation ---------------- */
 
-export function applyChromeTranslations(uiData, lang) {
+export function applyChromeTranslations(uiData, profileData, lang) {
   const t = pickLang(uiData, lang);
   if (!t) return;
 
@@ -141,14 +192,26 @@ export function applyChromeTranslations(uiData, lang) {
   };
 
   setText("skipLink", t.nav.skipToContent);
-  setText("navExperience", t.nav.experience);
+  setText("navAbout", t.nav.about);
   setText("navProjects", t.nav.projects);
+  setText("navExperience", t.nav.experience);
   setText("navBlog", t.nav.blog);
-  setText("navContact", t.nav.contact);
   setText("themeLabelDark", t.nav.switchToDark);
   setText("themeLabelLight", t.nav.switchToLight);
   setText("footerNote", t.footer.note);
   setText("backToTopLink", t.nav.backToTop);
+
+  document.querySelectorAll("[data-copy-email]").forEach((btn) => {
+    if (!btn.classList.contains("is-copied")) {
+      btn.textContent = t.nav.copy;
+    }
+  });
+
+  const emailLink = document.getElementById("navEmailLink");
+  if (emailLink && profileData?.email) {
+    emailLink.textContent = profileData.email;
+    emailLink.href = `mailto:${profileData.email}`;
+  }
 
   const nav = document.getElementById("primaryNav");
   if (nav) nav.setAttribute("aria-label", t.nav.navLabel);
@@ -162,6 +225,39 @@ export function applyChromeTranslations(uiData, lang) {
   const yearEl = document.getElementById("footerYear");
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());
+  }
+
+  // Shared electric blue footer labels (if present)
+  setText("footerHeadingStrong", t.sections.contactStrong);
+  setText("footerHeadingMuted", t.sections.contactMuted);
+  setText("clockCity", t.labels.clockCity);
+  setText("clockZone", t.labels.clockZone);
+  setText("clockStatus", t.labels.availability);
+
+  if (profileData) {
+    const prof = pickLang(profileData, lang);
+    setText("footerContactText", prof.contact);
+    setText("footerWordmark", profileData.name);
+
+    const footerEmailBtn = document.getElementById("footerEmailBtn");
+    if (footerEmailBtn) {
+      footerEmailBtn.textContent = profileData.email;
+      footerEmailBtn.href = `mailto:${profileData.email}`;
+    }
+    const footerGithub = document.getElementById("footerGithub");
+    if (footerGithub) footerGithub.href = profileData.github;
+    const footerLinkedin = document.getElementById("footerLinkedin");
+    if (footerLinkedin) footerLinkedin.href = profileData.linkedin;
+    const footerCv = document.getElementById("footerCv");
+    if (footerCv) {
+      footerCv.href = profileData.cv;
+      footerCv.textContent = `${t.labels.cv} ↗`;
+    }
+
+    wireEmailCopy(profileData.email, () => {
+      const cur = pickLang(uiData, getLang());
+      return { copy: cur.nav.copy, copied: cur.nav.copied };
+    });
   }
 }
 
@@ -224,7 +320,6 @@ export function safeSetHTML(targetEl, html) {
     return;
   }
 
-  // Fallback strict DOM allowlist sanitizer for browsers without native Sanitizer API
   const allowedTags = new Set(ALLOWED_HTML_ELEMENTS);
   const allowedAttrs = new Set(ALLOWED_HTML_ATTRS);
   const parser = new DOMParser();

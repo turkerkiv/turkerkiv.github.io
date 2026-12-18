@@ -16,52 +16,62 @@
   <meta name="description" content="Backend mimarileri, gerçek zamanlı görüntü işleme, akustik modelleme ve düşük seviyeli sistemler üzerine teknik yazılar.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Caveat:wght@600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="css/main.css">
 </head>
-<body>
+<body id="top">
   <a id="skipLink" href="#main-content" class="skip-link visually-hidden">Ana içeriğe geç</a>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="index.html" class="site-brand">Türker Kıvılcım</a>
-      <div class="header-right">
-        <nav id="primaryNav" class="site-nav" aria-label="Ana gezinme">
-          <a id="navExperience" href="index.html#experience">Deneyim</a>
-          <a id="navProjects" href="index.html#projects">Projeler</a>
-          <a id="navBlog" href="blog.html" aria-current="page">Blog</a>
-          <a id="navContact" href="index.html#contact">İletişim</a>
-        </nav>
-        <div class="header-controls">
-          <button id="langToggle" type="button" class="control-btn" aria-label="Switch language to English">EN</button>
-          <button id="themeToggle" type="button" class="control-btn">
-            <span class="theme-option-dark">
-              <svg aria-hidden="true" viewBox="0 0 24 24">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-              </svg>
-              <span id="themeLabelDark" class="visually-hidden">Koyu temaya geç</span>
-            </span>
-            <span class="theme-option-light">
-              <svg aria-hidden="true" viewBox="0 0 24 24">
-                <circle cx="12" cy="12" r="4"></circle>
-                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-              </svg>
-              <span id="themeLabelLight" class="visually-hidden">Açık temaya geç</span>
-            </span>
-          </button>
-        </div>
+  <header class="floating-nav">
+    <a href="index.html" class="nav-pill nav-pill--brand">
+      <span class="brand-mark" aria-hidden="true">TK</span>
+      <span>Türker</span>
+    </a>
+
+    <nav id="primaryNav" class="nav-pill nav-pill--links" aria-label="Ana gezinme">
+      <a id="navAbout" href="index.html#about" class="nav-link">Hakkında</a>
+      <a id="navProjects" href="index.html#projects" class="nav-link">Projeler</a>
+      <a id="navExperience" href="index.html#experience" class="nav-link">Deneyim</a>
+      <a id="navBlog" href="blog.html" class="nav-link" aria-current="page">Blog</a>
+    </nav>
+
+    <div class="nav-right-group">
+      <div class="nav-pill nav-pill--email">
+        <a id="navEmailLink" href="mailto:kivturker@gmail.com" class="nav-email-text">kivturker@gmail.com</a>
+        <button type="button" class="copy-pill-btn" data-copy-email>Kopyala</button>
+      </div>
+
+      <div class="nav-pill nav-pill--utils">
+        <button id="langToggle" type="button" class="util-btn" aria-label="Switch language to English">EN</button>
+        <button id="themeToggle" type="button" class="util-btn">
+          <span class="theme-option-dark">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <span id="themeLabelDark" class="visually-hidden">Koyu temaya geç</span>
+          </span>
+          <span class="theme-option-light">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <span id="themeLabelLight" class="visually-hidden">Açık temaya geç</span>
+          </span>
+        </button>
       </div>
     </div>
   </header>
 
-  <main class="container">
+  <main class="wrap wrap--reading subpage-main">
     <div id="blogRoot"></div>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>© <span id="footerYear">2026</span> <span id="footerNote">Türker Kıvılcım · Sade statik HTML/CSS/JS</span></span>
-      <a href="index.html">← Türker Kıvılcım</a>
+  <footer class="contact-footer">
+    <div class="wrap">
+      <div class="footer-bottom-bar" style="border-top: 0; padding-top: 0;">
+        <span>© <span id="footerYear">2026</span> <span id="footerNote">Türker Kıvılcım · Saf HTML/CSS/JS</span></span>
+        <a id="backToTopLink" href="#top">↑ Başa dön</a>
+      </div>
     </div>
   </footer>
 

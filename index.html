@@ -12,124 +12,252 @@
       }
     } catch (e) {}
   </script>
-  <title>Türker Kıvılcım — Yazılım Geliştirici &amp; Yapay Zeka Mühendisi</title>
-  <meta name="description" content="Türker Kıvılcım'ın kişisel portfolyosu ve teknik blogu. Backend mimarileri, bilgisayarlı görü, düşük seviyeli sistem programlama ve Ar-Ge projeleri.">
+  <title>Türker Kıvılcım — Full-Stack Developer &amp; AI Engineer</title>
+  <meta name="description" content="Türker Kıvılcım — Backend mimarileri, gerçek zamanlı görüntü işleme, düşük seviyeli sistem programlama ve teknik yazılar.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Caveat:wght@600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="css/main.css">
 </head>
-<body>
+<body id="top">
   <a id="skipLink" href="#main-content" class="skip-link visually-hidden">Ana içeriğe geç</a>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="index.html" class="site-brand">Türker Kıvılcım</a>
-      <div class="header-right">
-        <nav id="primaryNav" class="site-nav" aria-label="Ana gezinme">
-          <a id="navExperience" href="#experience">Deneyim</a>
-          <a id="navProjects" href="#projects">Projeler</a>
-          <a id="navBlog" href="blog.html">Blog</a>
-          <a id="navContact" href="#contact">İletişim</a>
-        </nav>
-        <div class="header-controls">
-          <button id="langToggle" type="button" class="control-btn" aria-label="Switch language to English">EN</button>
-          <button id="themeToggle" type="button" class="control-btn">
-            <span class="theme-option-dark">
-              <svg aria-hidden="true" viewBox="0 0 24 24">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-              </svg>
-              <span id="themeLabelDark" class="visually-hidden">Koyu temaya geç</span>
-            </span>
-            <span class="theme-option-light">
-              <svg aria-hidden="true" viewBox="0 0 24 24">
-                <circle cx="12" cy="12" r="4"></circle>
-                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-              </svg>
-              <span id="themeLabelLight" class="visually-hidden">Açık temaya geç</span>
-            </span>
-          </button>
-        </div>
+  <!-- Floating 3-Pill Navigation Bar -->
+  <header class="floating-nav">
+    <a href="#top" class="nav-pill nav-pill--brand">
+      <span class="brand-mark" aria-hidden="true">TK</span>
+      <span>Türker</span>
+    </a>
+
+    <nav id="primaryNav" class="nav-pill nav-pill--links" aria-label="Ana gezinme">
+      <a id="navAbout" href="#about" class="nav-link">Hakkında</a>
+      <a id="navProjects" href="#projects" class="nav-link">Projeler</a>
+      <a id="navExperience" href="#experience" class="nav-link">Deneyim</a>
+      <a id="navBlog" href="blog.html" class="nav-link">Blog</a>
+    </nav>
+
+    <div class="nav-right-group">
+      <div class="nav-pill nav-pill--email">
+        <a id="navEmailLink" href="mailto:kivturker@gmail.com" class="nav-email-text">kivturker@gmail.com</a>
+        <button type="button" class="copy-pill-btn" data-copy-email>Kopyala</button>
+      </div>
+
+      <div class="nav-pill nav-pill--utils">
+        <button id="langToggle" type="button" class="util-btn" aria-label="Switch language to English">EN</button>
+        <button id="themeToggle" type="button" class="util-btn">
+          <span class="theme-option-dark">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <span id="themeLabelDark" class="visually-hidden">Koyu temaya geç</span>
+          </span>
+          <span class="theme-option-light">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <span id="themeLabelLight" class="visually-hidden">Açık temaya geç</span>
+          </span>
+        </button>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <section id="about">
-      <h1 id="main-content" tabindex="-1" class="hero-title">Türker Kıvılcım</h1>
-      <p id="heroRole" class="hero-subtitle">Full-Stack Developer &amp; AI Engineer · Bilgisayar Mühendisliği, Erciyes Üniversitesi</p>
-      <div id="heroBody" class="hero-body"></div>
-      <ul id="heroLinks" class="inline-links"></ul>
+  <main>
+    <!-- Hero Stage -->
+    <section class="hero-section">
+      <div class="hero-glyphs" aria-hidden="true">
+        <span class="glyph">go run .</span>
+        <span class="glyph">200 OK</span>
+        <span class="glyph">YOLOv11</span>
+        <span class="glyph">ws://live</span>
+        <span class="glyph">malloc()</span>
+        <span class="glyph">Kaldi ASR</span>
+      </div>
+
+      <div class="wrap">
+        <div class="hero-center">
+          <h1 id="main-content" tabindex="-1" class="display-h1">
+            <span id="heroStrong">Sistemler kurar,</span><br>
+            <span id="heroMuted" class="display-muted">yapay zekayı canlıya alır &amp; kod yazarım.</span>
+          </h1>
+          <p id="heroRole" class="hero-subtitle">Full-Stack Developer &amp; AI Engineer · Bilgisayar Mühendisliği, Erciyes Üniversitesi</p>
+        </div>
+
+        <div class="hero-playground">
+          <div class="hero-annotation-row">
+            <div class="hand-note-wrap">
+              <span id="handNoteText">Türker Kıvılcım, resmi olmak gerekirse</span>
+              <svg class="hand-arrow" aria-hidden="true" viewBox="0 0 36 22">
+                <path d="M2 4 C 12 18, 22 18, 32 14 M26 10 L33 14 L27 19"></path>
+              </svg>
+            </div>
+
+            <button id="speechPill" type="button" class="speech-pill">
+              <span id="speechText">Selam, ben Türker</span>
+              <span id="speechHint" class="speech-hint">Tıkla</span>
+            </button>
+          </div>
+
+          <div class="hero-window">
+            <div class="hero-window-bar">
+              <span class="window-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span id="heroTerminalTitle" class="window-title">turker@kayseri — ~/systems</span>
+              <span aria-hidden="true" style="width: 42px;"></span>
+            </div>
+            <div class="hero-window-body dot-stage">
+              <div id="heroTerminalLines" class="terminal-lines"></div>
+              <div id="heroStickers" class="hero-stickers"></div>
+            </div>
+          </div>
+
+          <div id="heroCtas" class="hero-cta-row"></div>
+        </div>
+      </div>
     </section>
 
-    <section id="experience" class="section">
-      <div class="section-header">
-        <h2 id="expHeading" class="section-title">Deneyim</h2>
-      </div>
-      <div id="workList" class="ledger"></div>
+    <!-- About & Engineering Craft -->
+    <section id="about" class="section-band section-band--tinted">
+      <div class="wrap">
+        <div class="section-head-split">
+          <h2 class="display-h2">
+            <span id="aboutStrong">Soyutlamaların altını,</span><br>
+            <span id="aboutMuted" class="display-muted">çalışan sistemlerle birleştiririm.</span>
+          </h2>
+        </div>
 
-      <h3 id="commHeading" class="subsection-title">Topluluk &amp; Gönüllü Roller</h3>
-      <div id="commList" class="ledger ledger--compact"></div>
-    </section>
-
-    <section id="projects" class="section">
-      <div class="section-header">
-        <h2 id="projHeading" class="section-title">Projeler</h2>
-        <div id="projectFilters" class="filter-tabs"></div>
-      </div>
-      <p id="projLead" class="section-lead"></p>
-      <div id="projectsList" class="project-list"></div>
-    </section>
-
-    <section id="credentials" class="section">
-      <div class="section-header">
-        <h2 id="credHeading" class="section-title">Eğitim, Başarılar &amp; Diller</h2>
-      </div>
-
-      <div class="cred-block">
-        <h3 id="eduHeading" class="subsection-title" style="margin-top: 0;">Eğitim</h3>
-        <div id="eduBlock"></div>
-      </div>
-
-      <div class="cred-block">
-        <h3 id="honorsHeading" class="subsection-title">Başarılar &amp; Ödüller</h3>
-        <ul id="honorsList" class="cred-list"></ul>
-      </div>
-
-      <div class="cred-block">
-        <h3 id="langHeading" class="subsection-title">Diller</h3>
-        <ul id="langList" class="cred-list"></ul>
+        <div id="aboutStatement" class="about-statement"></div>
+        <div id="craftGrid" class="craft-grid"></div>
       </div>
     </section>
 
-    <section id="skills" class="section">
-      <div class="section-header">
-        <h2 id="skillsHeading" class="section-title">Teknik Yetkinlikler</h2>
+    <!-- Selected Projects Bento -->
+    <section id="projects" class="section-band">
+      <div class="wrap">
+        <div class="section-head-split">
+          <div>
+            <h2 class="display-h2">
+              <span id="projectsStrong">Seçili</span>
+              <span id="projectsMuted" class="display-muted">projeler.</span>
+            </h2>
+            <p id="projectsLead" class="section-sub"></p>
+          </div>
+          <div id="projectFilters" class="filter-bar"></div>
+        </div>
+
+        <div id="projectsGrid" class="projects-bento"></div>
       </div>
-      <dl id="skillsDl" class="skills-dl"></dl>
     </section>
 
-    <section id="writing" class="section">
-      <div class="section-header">
-        <h2 id="writingHeading" class="section-title">Son Yazılar</h2>
-        <a id="allPostsLink" href="blog.html" class="section-more-link">Tüm yazılar →</a>
+    <!-- Experience & Communities Bento -->
+    <section id="experience" class="section-band section-band--tinted">
+      <div class="wrap">
+        <div class="section-head-split">
+          <h2 class="display-h2">
+            <span id="expStrong">Deneyim</span>
+            <span id="expMuted" class="display-muted">&amp; topluluklar.</span>
+          </h2>
+          <div id="expSwitch" class="filter-bar"></div>
+        </div>
+
+        <div id="expGrid" class="exp-grid"></div>
       </div>
-      <div id="writingList" class="post-list"></div>
     </section>
 
-    <section id="contact" class="section">
-      <div class="section-header">
-        <h2 id="contactHeading" class="section-title">İletişim</h2>
+    <!-- Credentials, Honors & Tech Stack Bento -->
+    <section id="credentials" class="section-band">
+      <div class="wrap">
+        <div class="section-head-split">
+          <h2 class="display-h2">
+            <span id="credStrong">Eğitim, ödüller</span>
+            <span id="credMuted" class="display-muted">&amp; yetkinlikler.</span>
+          </h2>
+        </div>
+
+        <div class="credentials-bento">
+          <div class="bento-tile">
+            <div class="bento-stage">
+              <span id="honorsLabel" class="bento-label">Başarılar &amp; Ödüller</span>
+              <ul id="honorsList" class="honor-list"></ul>
+            </div>
+          </div>
+
+          <div class="cred-stack">
+            <div class="bento-tile">
+              <div class="bento-stage">
+                <span id="skillsLabel" class="bento-label">Teknik Yığın</span>
+                <div id="skillsGroups" class="skills-groups"></div>
+              </div>
+            </div>
+
+            <div class="bento-tile">
+              <div class="bento-stage edu-lang-grid">
+                <div>
+                  <span id="eduLabel" class="bento-label">Eğitim</span>
+                  <div id="eduBlock"></div>
+                </div>
+                <div style="padding-top: 0.9rem; border-top: 1px solid var(--line);">
+                  <span id="langLabel" class="bento-label">Diller</span>
+                  <ul id="langList" class="honor-list"></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <p id="contactText" class="cred-item-detail"></p>
-      <ul id="contactLinks" class="inline-links"></ul>
+    </section>
+
+    <!-- Writing / Technical Notes Preview -->
+    <section id="writing" class="section-band section-band--tinted">
+      <div class="wrap">
+        <div class="section-head-split">
+          <h2 class="display-h2">
+            <span id="writingStrong">Teknik</span>
+            <span id="writingMuted" class="display-muted">notlar.</span>
+          </h2>
+          <a id="allPostsBtn" href="blog.html" class="tactile-btn">Tüm yazılar →</a>
+        </div>
+
+        <div id="writingList" class="posts-bento"></div>
+      </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>© <span id="footerYear">2026</span> <span id="footerNote">Türker Kıvılcım · Sade statik HTML/CSS/JS</span></span>
-      <a id="backToTopLink" href="#main-content">↑ Başa dön</a>
+  <!-- Full-Bleed Electric Blue Contact Footer -->
+  <footer id="contact" class="contact-footer">
+    <div class="wrap">
+      <div class="footer-top-grid">
+        <div>
+          <h2 class="footer-heading">
+            <span id="footerHeadingStrong">Birlikte iyi bir şey</span><br>
+            <span id="footerHeadingMuted" class="footer-heading-muted">inşa edelim.</span>
+          </h2>
+          <p id="footerContactText" class="footer-contact-text"></p>
+          <div class="footer-pills">
+            <a id="footerEmailBtn" href="mailto:kivturker@gmail.com" class="footer-pill-btn">kivturker@gmail.com</a>
+            <button type="button" class="footer-pill-btn footer-pill-btn--lime" data-copy-email>Kopyala</button>
+            <a id="footerGithub" href="https://github.com/turkerkiv" target="_blank" rel="noopener noreferrer" class="footer-pill-btn">GitHub ↗</a>
+            <a id="footerLinkedin" href="https://linkedin.com/in/turkerkiv" target="_blank" rel="noopener noreferrer" class="footer-pill-btn">LinkedIn ↗</a>
+            <a id="footerCv" href="Turker_Kivilcim_Ozgecmis_TR.pdf" target="_blank" rel="noopener noreferrer" class="footer-pill-btn">Özgeçmiş (PDF) ↗</a>
+          </div>
+        </div>
+
+        <div class="clock-card">
+          <div class="clock-top">
+            <span id="clockCity">Kayseri, TR</span>
+            <span id="clockZone">UTC+3 · Yerel Saat</span>
+          </div>
+          <div id="kayseriClockTime" class="clock-time">--:--:--</div>
+          <div class="clock-status" id="clockStatus">Hibrit &amp; Uzaktan · Açık</div>
+        </div>
+      </div>
+
+      <div id="footerWordmark" class="footer-wordmark" aria-hidden="true">Türker Kıvılcım</div>
+
+      <div class="footer-bottom-bar">
+        <span>© <span id="footerYear">2026</span> <span id="footerNote">Türker Kıvılcım · Saf HTML/CSS/JS</span></span>
+        <a id="backToTopLink" href="#top">↑ Başa dön</a>
+      </div>
     </div>
   </footer>
 

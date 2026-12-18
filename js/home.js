@@ -2,6 +2,7 @@ import {
   loadJSON,
   initThemeToggle,
   initLangToggle,
+  initKayseriClock,
   getLang,
   onLangChange,
   pickLang,
@@ -11,6 +12,9 @@ import {
 } from "./core.js";
 
 let activeCategory = "all";
+let activeExpMode = "work";
+let greetingIndex = 0;
+
 let uiData = null;
 let profileData = null;
 let experienceData = null;
@@ -18,19 +22,33 @@ let credentialsData = null;
 let projectsData = [];
 let postsData = [];
 
+function toneClass(tone) {
+  if (tone === "blue") return "sticker sticker--blue";
+  if (tone === "pink") return "sticker sticker--pink";
+  if (tone === "lime") return "sticker sticker--lime";
+  return "sticker";
+}
+
+function categoryTone(categoryKey) {
+  if (categoryKey === "ai") return "sticker sticker--blue";
+  if (categoryKey === "systems") return "sticker sticker--lime";
+  if (categoryKey === "product") return "sticker sticker--pink";
+  return "sticker";
+}
+
 function renderProjects(lang) {
-  const tabsContainer = document.getElementById("projectFilters");
-  const listContainer = document.getElementById("projectsList");
-  if (!tabsContainer || !listContainer) return;
+  const filterWrap = document.getElementById("projectFilters");
+  const grid = document.getElementById("projectsGrid");
+  if (!filterWrap || !grid) return;
 
   const ui = pickLang(uiData, lang);
   const categories = ui.projectCategories || [];
 
-  tabsContainer.replaceChildren(
+  filterWrap.replaceChildren(
     ...categories.map((cat) =>
       createEl("button", {
         type: "button",
-        className: "filter-tab",
+        className: "filter-pill",
         "aria-pressed": String(activeCategory === cat.key),
         text: cat.label,
         onClick: () => {
@@ -46,35 +64,128 @@ function renderProjects(lang) {
       ? projectsData
       : projectsData.filter((p) => p.categoryKey === activeCategory);
 
-  listContainer.replaceChildren(
-    ...filtered.map((project) => {
+  grid.replaceChildren(
+    ...filtered.map((project, idx) => {
       const p = pickLang(project, lang);
+      const isFeatured = activeCategory === "all" && idx === 0 && project.id === "kampus-giris-sayim";
+
+      const pipelineEl = isFeatured
+        ? createEl(
+            "div",
+            { className: "pipeline-strip dot-stage", "aria-label": ui.labels.pipelineLabel },
+            createEl("span", { className: "pipe-node", text: "RTSP IP Cameras" }),
+            createEl("span", { className: "pipe-arrow", "aria-hidden": "true", text: "→" }),
+            createEl("span", { className: "pipe-node", text: "YOLOv11 + ByteTrack" }),
+            createEl("span", { className: "pipe-arrow", "aria-hidden": "true", text: "→" }),
+            createEl("span", { className: "pipe-node pipe-node--accent", text: "WebSocket <250ms" }),
+            createEl("span", { className: "pipe-arrow", "aria-hidden": "true", text: "→" }),
+            createEl("span", { className: "pipe-node", text: "Django + Nginx" })
+          )
+        : null;
+
       return createEl(
         "a",
         {
-          className: "project-row",
+          className: `bento-tile project-bento-item${isFeatured ? " project-bento-item--featured" : ""}`,
           href: `project.html?id=${encodeURIComponent(project.id)}`
         },
         createEl(
           "div",
-          {},
+          { className: "bento-stage" },
           createEl(
             "div",
-            { className: "project-row-head" },
-            createEl("h3", { className: "project-row-title", text: p.title }),
-            createEl("span", { className: "project-row-cat", text: p.category })
+            {},
+            createEl(
+              "div",
+              { className: "project-card-top" },
+              createEl("span", {
+                className: isFeatured ? "sticker sticker--lime" : categoryTone(project.categoryKey),
+                text: isFeatured ? ui.labels.featuredBadge : p.category
+              }),
+              createEl("span", { className: "project-card-year", text: project.year })
+            ),
+            createEl("h3", { className: "project-card-title", text: p.title }),
+            createEl("p", { className: "project-card-summary", text: p.summary }),
+            pipelineEl
           ),
-          createEl("p", { className: "project-row-summary", text: p.summary })
-        ),
+          createEl(
+            "div",
+            { className: "project-card-foot" },
+            createEl(
+              "div",
+              { className: "chip-row" },
+              ...(project.stack || []).slice(0, isFeatured ? 6 : 4).map((tech) =>
+                createEl("span", { className: "chip", text: tech })
+              )
+            ),
+            createEl("span", {
+              className: "card-cta-arrow",
+              text: `${ui.labels.readCaseStudy} →`
+            })
+          )
+        )
+      );
+    })
+  );
+}
+
+function renderExperience(lang) {
+  const switchWrap = document.getElementById("expSwitch");
+  const grid = document.getElementById("expGrid");
+  if (!switchWrap || !grid) return;
+
+  const ui = pickLang(uiData, lang);
+  const modes = [
+    { key: "work", label: ui.sections.workTab },
+    { key: "communities", label: ui.sections.commTab }
+  ];
+
+  switchWrap.replaceChildren(
+    ...modes.map((m) =>
+      createEl("button", {
+        type: "button",
+        className: "filter-pill",
+        "aria-pressed": String(activeExpMode === m.key),
+        text: m.label,
+        onClick: () => {
+          activeExpMode = m.key;
+          renderExperience(getLang());
+        }
+      })
+    )
+  );
+
+  const list = activeExpMode === "work" ? experienceData.work || [] : experienceData.communities || [];
+
+  grid.replaceChildren(
+    ...list.map((entry, idx) => {
+      const item = pickLang(entry, lang);
+      const num = String(idx + 1).padStart(2, "0");
+
+      return createEl(
+        "article",
+        { className: "bento-tile" },
         createEl(
           "div",
-          { className: "project-row-meta" },
-          createEl("span", { text: project.year }),
-          createEl("span", {
-            className: "project-row-arrow",
-            "aria-hidden": "true",
-            text: "→"
-          })
+          { className: "bento-stage" },
+          createEl(
+            "div",
+            { className: "exp-card-head" },
+            createEl("span", { className: "index-no", text: num }),
+            createEl("span", { className: "project-card-year", text: item.period })
+          ),
+          createEl("h3", { className: "exp-role", text: item.role }),
+          createEl("div", {
+            className: "exp-org",
+            text: item.location ? `${item.org} · ${item.location}` : item.org
+          }),
+          item.bullets
+            ? createEl(
+                "ul",
+                { className: "exp-bullets" },
+                ...item.bullets.map((b) => createEl("li", { text: b }))
+              )
+            : createEl("p", { className: "exp-summary", text: item.summary })
         )
       );
     })
@@ -89,164 +200,135 @@ function renderHome(lang) {
   const metaDesc = document.querySelector('meta[name="description"]');
   if (metaDesc) metaDesc.content = ui.meta.homeDesc;
 
-  applyChromeTranslations(uiData, lang);
+  applyChromeTranslations(uiData, profileData, lang);
 
-  // Hero / About
-  const heroTitle = document.getElementById("main-content");
-  if (heroTitle) heroTitle.textContent = profileData.name;
-
-  const heroRole = document.getElementById("heroRole");
-  if (heroRole) heroRole.textContent = prof.role;
-
-  const heroBody = document.getElementById("heroBody");
-  if (heroBody) {
-    heroBody.replaceChildren(
-      ...(prof.about || []).map((text) => createEl("p", { text }))
-    );
-  }
-
-  const heroLinks = document.getElementById("heroLinks");
-  if (heroLinks) {
-    heroLinks.replaceChildren(
-      createEl(
-        "li",
-        {},
-        createEl(
-          "a",
-          { href: profileData.cv, target: "_blank", rel: "noopener noreferrer" },
-          ui.labels.cv,
-          createEl("span", { className: "ext-arrow", "aria-hidden": "true", text: "↗" })
-        )
-      ),
-      createEl(
-        "li",
-        {},
-        createEl(
-          "a",
-          { href: profileData.github, target: "_blank", rel: "noopener noreferrer" },
-          "GitHub",
-          createEl("span", { className: "ext-arrow", "aria-hidden": "true", text: "↗" })
-        )
-      ),
-      createEl(
-        "li",
-        {},
-        createEl(
-          "a",
-          { href: profileData.linkedin, target: "_blank", rel: "noopener noreferrer" },
-          "LinkedIn",
-          createEl("span", { className: "ext-arrow", "aria-hidden": "true", text: "↗" })
-        )
-      ),
-      createEl(
-        "li",
-        {},
-        createEl("a", { href: `mailto:${profileData.email}`, text: profileData.email })
-      )
-    );
-  }
-
-  // Section headings
-  const setHeading = (id, text) => {
+  const setText = (id, text) => {
     const el = document.getElementById(id);
     if (el) el.textContent = text;
   };
 
-  setHeading("expHeading", ui.sections.experience);
-  setHeading("commHeading", ui.sections.communities);
-  setHeading("projHeading", ui.sections.projects);
-  setHeading("projLead", ui.sections.projectsLead);
-  setHeading("credHeading", ui.sections.credentials);
-  setHeading("eduHeading", ui.sections.education);
-  setHeading("honorsHeading", ui.sections.honors);
-  setHeading("langHeading", ui.sections.languages);
-  setHeading("skillsHeading", ui.sections.skills);
-  setHeading("writingHeading", ui.sections.writing);
-  setHeading("contactHeading", ui.sections.contact);
+  // Hero two-tone display title & subtitle
+  setText("heroStrong", ui.hero.headlineStrong);
+  setText("heroMuted", ui.hero.headlineMuted);
+  setText("heroRole", prof.role);
+  setText("handNoteText", ui.hero.handNote);
 
-  const allPostsLink = document.getElementById("allPostsLink");
-  if (allPostsLink) allPostsLink.textContent = `${ui.labels.allPosts} →`;
+  // Interactive greeting speech pill
+  const greetings = ui.hero.greetings || [];
+  setText("speechText", greetings[greetingIndex % greetings.length] || "");
+  setText("speechHint", ui.hero.greetHint);
 
-  // Work Experience
-  const workList = document.getElementById("workList");
-  if (workList) {
-    workList.replaceChildren(
-      ...(experienceData.work || []).map((entry) => {
-        const item = pickLang(entry, lang);
-        return createEl(
+  // Hero mini-terminal stage
+  setText("heroTerminalTitle", ui.hero.terminalTitle);
+  const termLines = document.getElementById("heroTerminalLines");
+  if (termLines) {
+    termLines.replaceChildren(
+      ...(ui.hero.terminalLines || []).map((line) =>
+        createEl("div", {
+          className: line.startsWith("$") ? "term-cmd" : "term-out",
+          text: line
+        })
+      )
+    );
+  }
+
+  // Hero stickers
+  const stickerRow = document.getElementById("heroStickers");
+  if (stickerRow) {
+    stickerRow.replaceChildren(
+      ...(ui.hero.badges || []).map((b) =>
+        createEl("span", { className: toneClass(b.tone), text: b.text })
+      )
+    );
+  }
+
+  // Hero CTA links
+  const heroCtas = document.getElementById("heroCtas");
+  if (heroCtas) {
+    heroCtas.replaceChildren(
+      createEl("a", {
+        className: "tactile-btn tactile-btn--primary",
+        href: "#projects",
+        text: `${ui.nav.projects} ↓`
+      }),
+      createEl("a", {
+        className: "tactile-btn",
+        href: profileData.cv,
+        target: "_blank",
+        rel: "noopener noreferrer",
+        text: `${ui.labels.cv} ↗`
+      }),
+      createEl("a", {
+        className: "tactile-btn",
+        href: profileData.github,
+        target: "_blank",
+        rel: "noopener noreferrer",
+        text: "GitHub ↗"
+      }),
+      createEl("a", {
+        className: "tactile-btn",
+        href: profileData.linkedin,
+        target: "_blank",
+        rel: "noopener noreferrer",
+        text: "LinkedIn ↗"
+      })
+    );
+  }
+
+  // About & Craft Strip
+  setText("aboutStrong", ui.aboutStrip.headingStrong);
+  setText("aboutMuted", ui.aboutStrip.headingMuted);
+
+  const aboutStatement = document.getElementById("aboutStatement");
+  if (aboutStatement) {
+    aboutStatement.replaceChildren(
+      ...(prof.about || []).map((p) => createEl("p", { text: p }))
+    );
+  }
+
+  const craftGrid = document.getElementById("craftGrid");
+  if (craftGrid) {
+    craftGrid.replaceChildren(
+      ...(ui.aboutStrip.principles || []).map((card) =>
+        createEl(
           "article",
-          { className: "ledger-item" },
-          createEl("div", { className: "ledger-period", text: item.period }),
+          { className: "bento-tile craft-card" },
           createEl(
             "div",
-            {},
-            createEl("h3", { className: "ledger-role", text: item.role }),
-            createEl("div", {
-              className: "ledger-org",
-              text: item.location ? `${item.org} · ${item.location}` : item.org
-            }),
+            { className: "bento-stage" },
             createEl(
-              "ul",
-              { className: "ledger-bullets" },
-              ...(item.bullets || []).map((b) => createEl("li", { text: b }))
-            )
+              "div",
+              { className: "craft-card-top" },
+              createEl("span", { className: "index-no", text: card.no }),
+              createEl("span", { className: toneClass(card.tone), text: card.tag })
+            ),
+            createEl("h3", { text: card.title }),
+            createEl("p", { text: card.desc })
           )
-        );
-      })
+        )
+      )
     );
   }
 
-  // Communities & Volunteering
-  const commList = document.getElementById("commList");
-  if (commList) {
-    commList.replaceChildren(
-      ...(experienceData.communities || []).map((entry) => {
-        const item = pickLang(entry, lang);
-        return createEl(
-          "article",
-          { className: "ledger-item" },
-          createEl("div", { className: "ledger-period", text: item.period }),
-          createEl(
-            "div",
-            {},
-            createEl("h3", { className: "ledger-role", text: item.role }),
-            createEl("div", { className: "ledger-org", text: item.org }),
-            createEl("p", { className: "ledger-summary", text: item.summary })
-          )
-        );
-      })
-    );
-  }
-
-  // Projects
+  // Projects section
+  setText("projectsStrong", ui.sections.projectsStrong);
+  setText("projectsMuted", ui.sections.projectsMuted);
+  setText("projectsLead", ui.sections.projectsLead);
   renderProjects(lang);
 
-  // Education
-  const eduBlock = document.getElementById("eduBlock");
-  if (eduBlock) {
-    eduBlock.replaceChildren(
-      ...(credentialsData.education || []).map((entry) => {
-        const edu = pickLang(entry, lang);
-        return createEl(
-          "div",
-          { className: "ledger-item" },
-          createEl("div", { className: "ledger-period", text: entry.period }),
-          createEl(
-            "div",
-            {},
-            createEl("div", {
-              className: "cred-item-title",
-              text: `${edu.school} — ${edu.degree}`
-            }),
-            edu.gpa ? createEl("div", { className: "cred-item-meta", text: edu.gpa }) : null,
-            edu.courses ? createEl("p", { className: "cred-item-detail", text: edu.courses }) : null
-          )
-        );
-      })
-    );
-  }
+  // Experience section
+  setText("expStrong", ui.sections.experienceStrong);
+  setText("expMuted", ui.sections.experienceMuted);
+  renderExperience(lang);
 
-  // Honors & Awards
+  // Credentials & Stack section
+  setText("credStrong", ui.sections.credentialsStrong);
+  setText("credMuted", ui.sections.credentialsMuted);
+  setText("honorsLabel", ui.sections.honors);
+  setText("skillsLabel", ui.sections.skills);
+  setText("eduLabel", ui.sections.education);
+  setText("langLabel", ui.sections.languages);
+
   const honorsList = document.getElementById("honorsList");
   if (honorsList) {
     honorsList.replaceChildren(
@@ -255,15 +337,54 @@ function renderHome(lang) {
         return createEl(
           "li",
           {},
-          createEl("div", { className: "cred-item-title", text: h.title }),
-          createEl("div", { className: "cred-item-meta", text: h.meta }),
-          createEl("p", { className: "cred-item-detail", text: h.detail })
+          createEl("div", { className: "honor-title", text: h.title }),
+          createEl("div", { className: "honor-meta", text: h.meta }),
+          createEl("p", { className: "honor-detail", text: h.detail })
         );
       })
     );
   }
 
-  // Languages
+  const skillsWrap = document.getElementById("skillsGroups");
+  if (skillsWrap) {
+    skillsWrap.replaceChildren(
+      ...(credentialsData.skills || []).map((g) =>
+        createEl(
+          "div",
+          {},
+          createEl("div", {
+            className: "skill-group-label",
+            text: typeof g.group === "string" ? g.group : pickLang(g.group, lang)
+          }),
+          createEl(
+            "div",
+            { className: "chip-row" },
+            ...(g.items || []).map((item) => createEl("span", { className: "chip", text: item }))
+          )
+        )
+      )
+    );
+  }
+
+  const eduBlock = document.getElementById("eduBlock");
+  if (eduBlock) {
+    eduBlock.replaceChildren(
+      ...(credentialsData.education || []).map((entry) => {
+        const edu = pickLang(entry, lang);
+        return createEl(
+          "div",
+          {},
+          createEl("div", { className: "honor-title", text: `${edu.school} — ${edu.degree}` }),
+          createEl("div", {
+            className: "honor-meta",
+            text: edu.gpa ? `${entry.period} · ${edu.gpa}` : entry.period
+          }),
+          edu.courses ? createEl("p", { className: "honor-detail", text: edu.courses }) : null
+        );
+      })
+    );
+  }
+
   const langList = document.getElementById("langList");
   if (langList) {
     langList.replaceChildren(
@@ -272,44 +393,34 @@ function renderHome(lang) {
         return createEl(
           "li",
           {},
-          createEl("span", { className: "cred-item-title", text: `${l.name}: ` }),
-          createEl("span", { className: "cred-item-detail", text: l.level })
+          createEl("div", { className: "honor-title", text: l.name }),
+          createEl("p", { className: "honor-detail", text: l.level })
         );
       })
     );
   }
 
-  // Technical Skills
-  const skillsDl = document.getElementById("skillsDl");
-  if (skillsDl) {
-    const nodes = [];
-    for (const group of credentialsData.skills || []) {
-      const label = typeof group.group === "string" ? group.group : pickLang(group.group, lang);
-      nodes.push(createEl("dt", { text: label }));
-      nodes.push(createEl("dd", { text: (group.items || []).join(" · ") }));
-    }
-    skillsDl.replaceChildren(...nodes);
-  }
+  // Writing / Blog preview
+  setText("writingStrong", ui.sections.writingStrong);
+  setText("writingMuted", ui.sections.writingMuted);
+  setText("allPostsBtn", `${ui.labels.allPosts} →`);
 
-  // Recent Writing
-  const writingList = document.getElementById("writingList");
-  if (writingList) {
+  const postsList = document.getElementById("writingList");
+  if (postsList) {
     const latest = postsData.slice(0, 3);
-    if (latest.length === 0) {
-      writingList.replaceChildren(
-        createEl("p", { className: "empty-note", text: ui.labels.noPostsMatch })
-      );
-    } else {
-      writingList.replaceChildren(
-        ...latest.map((post) => {
-          const localized = pickLang(post, lang);
-          const rt = post.readingTime ? pickLang(post.readingTime, lang) : "";
-          return createEl(
-            "a",
-            {
-              className: "post-row",
-              href: `blog.html?post=${encodeURIComponent(post.slug)}`
-            },
+    postsList.replaceChildren(
+      ...latest.map((post) => {
+        const loc = pickLang(post, lang);
+        const rt = post.readingTime ? pickLang(post.readingTime, lang) : "";
+        return createEl(
+          "a",
+          {
+            className: "bento-tile post-bento-card",
+            href: `blog.html?post=${encodeURIComponent(post.slug)}`
+          },
+          createEl(
+            "div",
+            { className: "bento-stage post-bento-inner" },
             createEl("time", {
               className: "post-date",
               datetime: post.date,
@@ -318,72 +429,69 @@ function renderHome(lang) {
             createEl(
               "div",
               {},
-              createEl("h3", { className: "post-title", text: localized.title }),
-              createEl("p", { className: "post-summary", text: localized.summary }),
-              rt
-                ? createEl(
-                    "div",
-                    { className: "post-meta-line" },
-                    createEl("span", { text: rt }),
-                    createEl("span", { text: (post.tags || []).map((tag) => `#${tag}`).join(" ") })
-                  )
-                : null
-            )
-          );
-        })
-      );
-    }
+              createEl("h3", { className: "post-title", text: loc.title }),
+              createEl("p", { className: "post-summary", text: loc.summary }),
+              createEl(
+                "div",
+                { className: "post-meta-tags" },
+                rt ? createEl("span", { text: rt }) : null,
+                createEl("span", {
+                  text: (post.tags || []).map((tag) => `#${tag}`).join(" ")
+                })
+              )
+            ),
+            createEl("span", { className: "card-cta-arrow", "aria-hidden": "true", text: "→" })
+          )
+        );
+      })
+    );
+  }
+}
+
+function initScrollSpy() {
+  const navLinks = Array.from(document.querySelectorAll('#primaryNav a[href^="#"]'));
+  if (!navLinks.length || !("IntersectionObserver" in window)) return;
+
+  const map = new Map();
+  for (const link of navLinks) {
+    const target = document.querySelector(link.getAttribute("href"));
+    if (target) map.set(target, link);
   }
 
-  // Contact
-  const contactText = document.getElementById("contactText");
-  if (contactText) contactText.textContent = prof.contact;
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          navLinks.forEach((l) => l.classList.remove("is-active"));
+          const active = map.get(entry.target);
+          if (active) active.classList.add("is-active");
+        }
+      }
+    },
+    { rootMargin: "-30% 0px -55% 0px", threshold: 0 }
+  );
 
-  const contactLinks = document.getElementById("contactLinks");
-  if (contactLinks) {
-    contactLinks.replaceChildren(
-      createEl(
-        "li",
-        {},
-        createEl("a", { href: `mailto:${profileData.email}`, text: profileData.email })
-      ),
-      createEl(
-        "li",
-        {},
-        createEl(
-          "a",
-          { href: profileData.github, target: "_blank", rel: "noopener noreferrer" },
-          "GitHub",
-          createEl("span", { className: "ext-arrow", "aria-hidden": "true", text: "↗" })
-        )
-      ),
-      createEl(
-        "li",
-        {},
-        createEl(
-          "a",
-          { href: profileData.linkedin, target: "_blank", rel: "noopener noreferrer" },
-          "LinkedIn",
-          createEl("span", { className: "ext-arrow", "aria-hidden": "true", text: "↗" })
-        )
-      ),
-      createEl(
-        "li",
-        {},
-        createEl(
-          "a",
-          { href: profileData.cv, target: "_blank", rel: "noopener noreferrer" },
-          ui.labels.cv,
-          createEl("span", { className: "ext-arrow", "aria-hidden": "true", text: "↗" })
-        )
-      )
-    );
+  for (const section of map.keys()) {
+    observer.observe(section);
   }
 }
 
 async function init() {
   initThemeToggle();
   initLangToggle();
+  initKayseriClock();
+  initScrollSpy();
+
+  const speechBtn = document.getElementById("speechPill");
+  if (speechBtn) {
+    speechBtn.addEventListener("click", () => {
+      if (!uiData) return;
+      const greetings = pickLang(uiData, getLang()).hero.greetings || [];
+      greetingIndex = (greetingIndex + 1) % greetings.length;
+      const textEl = document.getElementById("speechText");
+      if (textEl) textEl.textContent = greetings[greetingIndex];
+    });
+  }
 
   try {
     [uiData, profileData, experienceData, credentialsData, projectsData, postsData] =

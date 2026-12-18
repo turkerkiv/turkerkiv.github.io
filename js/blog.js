@@ -2,6 +2,7 @@ import {
   loadJSON,
   initThemeToggle,
   initLangToggle,
+  initKayseriClock,
   getLang,
   onLangChange,
   pickLang,
@@ -47,7 +48,7 @@ function renderBlogList(container, lang) {
   if (metaDesc) metaDesc.content = ui.blogPage.subtitle;
 
   const allTags = getAllTags();
-  const listWrap = createEl("div", { className: "post-list", id: "blogPostList" });
+  const listWrap = createEl("div", { className: "posts-bento", id: "blogPostList" });
 
   function updateList() {
     const q = searchQuery.trim().toLowerCase();
@@ -76,27 +77,32 @@ function renderBlogList(container, lang) {
         return createEl(
           "a",
           {
-            className: "post-row",
+            className: "bento-tile post-bento-card",
             href: `blog.html?post=${encodeURIComponent(post.slug)}`
           },
-          createEl("time", {
-            className: "post-date",
-            datetime: post.date,
-            text: formatDate(post.date, lang)
-          }),
           createEl(
             "div",
-            {},
-            createEl("h2", { className: "post-title", text: loc.title }),
-            createEl("p", { className: "post-summary", text: loc.summary }),
+            { className: "bento-stage post-bento-inner" },
+            createEl("time", {
+              className: "post-date",
+              datetime: post.date,
+              text: formatDate(post.date, lang)
+            }),
             createEl(
               "div",
-              { className: "post-meta-line" },
-              rt ? createEl("span", { text: rt }) : null,
-              createEl("span", {
-                text: (post.tags || []).map((tag) => `#${tag}`).join(" ")
-              })
-            )
+              {},
+              createEl("h2", { className: "post-title", text: loc.title }),
+              createEl("p", { className: "post-summary", text: loc.summary }),
+              createEl(
+                "div",
+                { className: "post-meta-tags" },
+                rt ? createEl("span", { text: rt }) : null,
+                createEl("span", {
+                  text: (post.tags || []).map((tag) => `#${tag}`).join(" ")
+                })
+              )
+            ),
+            createEl("span", { className: "card-cta-arrow", "aria-hidden": "true", text: "→" })
           )
         );
       })
@@ -116,10 +122,10 @@ function renderBlogList(container, lang) {
 
   const tagTabs = createEl(
     "div",
-    { className: "filter-tabs", id: "blogTagTabs" },
+    { className: "filter-bar", id: "blogTagTabs" },
     createEl("button", {
       type: "button",
-      className: "filter-tab",
+      className: "filter-pill",
       "aria-pressed": String(activeTag === "all"),
       text: ui.labels.allTags,
       onClick: () => {
@@ -130,7 +136,7 @@ function renderBlogList(container, lang) {
     ...allTags.map((tag) =>
       createEl("button", {
         type: "button",
-        className: "filter-tab",
+        className: "filter-pill",
         "aria-pressed": String(activeTag === tag),
         text: `#${tag}`,
         onClick: () => {
@@ -142,13 +148,13 @@ function renderBlogList(container, lang) {
   );
 
   const nodes = [
-    createEl("h1", {
-      id: "main-content",
-      tabindex: "-1",
-      className: "article-title",
-      text: ui.blogPage.title
-    }),
-    createEl("p", { className: "article-lead", text: ui.blogPage.subtitle }),
+    createEl(
+      "h1",
+      { id: "main-content", tabindex: "-1", className: "display-h2" },
+      createEl("span", { text: `${ui.blogPage.titleStrong} ` }),
+      createEl("span", { className: "display-muted", text: ui.blogPage.titleMuted })
+    ),
+    createEl("p", { className: "section-sub", text: ui.blogPage.subtitle }),
     createEl(
       "div",
       { className: "blog-controls" },
@@ -175,17 +181,25 @@ async function renderBlogPost(container, slug, lang) {
     document.title = `${ui.labels.notFoundTitle} — ${profileData.name}`;
     container.replaceChildren(
       createEl("a", {
-        className: "back-link",
+        className: "back-pill",
         href: "blog.html",
         text: `← ${ui.labels.backToBlog}`
       }),
-      createEl("h1", {
-        id: "main-content",
-        tabindex: "-1",
-        className: "article-title",
-        text: ui.labels.notFoundTitle
-      }),
-      createEl("p", { className: "article-lead", text: ui.labels.notFoundDesc })
+      createEl(
+        "div",
+        { className: "bento-tile" },
+        createEl(
+          "div",
+          { className: "bento-stage" },
+          createEl("h1", {
+            id: "main-content",
+            tabindex: "-1",
+            className: "article-title",
+            text: ui.labels.notFoundTitle
+          }),
+          createEl("p", { className: "article-lead", text: ui.labels.notFoundDesc })
+        )
+      )
     );
     return;
   }
@@ -240,16 +254,14 @@ async function renderBlogPost(container, slug, lang) {
       });
     });
 
-    const nodes = [
-      createEl("a", {
-        className: "back-link",
-        href: "blog.html",
-        text: `← ${ui.labels.backToBlog}`
-      }),
+    const stageChildren = [
       createEl(
         "div",
         { className: "article-eyebrow" },
-        `${formatDate(post.date, lang)}${rt ? ` · ${rt}` : ""}`
+        createEl("span", {
+          className: "sticker sticker--lime",
+          text: `${formatDate(post.date, lang)}${rt ? ` · ${rt}` : ""}`
+        })
       ),
       createEl("h1", {
         id: "main-content",
@@ -259,22 +271,29 @@ async function renderBlogPost(container, slug, lang) {
       }),
       createEl("p", { className: "article-lead", text: loc.summary }),
       post.tags && post.tags.length > 0
-        ? createEl("div", {
-            className: "post-meta-line",
-            style: "margin-top: 0.9rem;",
-            text: post.tags.map((tag) => `#${tag}`).join(" ")
-          })
+        ? createEl(
+            "div",
+            { className: "chip-row", style: "margin-top: 1rem;" },
+            ...post.tags.map((tag) => createEl("span", { className: "chip", text: `#${tag}` }))
+          )
         : null,
       tocEl,
       proseEl
     ].filter(Boolean);
 
-    container.replaceChildren(...nodes);
+    container.replaceChildren(
+      createEl("a", {
+        className: "back-pill",
+        href: "blog.html",
+        text: `← ${ui.labels.backToBlog}`
+      }),
+      createEl("article", { className: "bento-tile" }, createEl("div", { className: "bento-stage" }, ...stageChildren))
+    );
   } catch (err) {
     console.error("Failed to load markdown post:", err);
     container.replaceChildren(
       createEl("a", {
-        className: "back-link",
+        className: "back-pill",
         href: "blog.html",
         text: `← ${ui.labels.backToBlog}`
       }),
@@ -293,7 +312,7 @@ async function renderBlog(lang) {
   const container = document.getElementById("blogRoot");
   if (!container) return;
 
-  applyChromeTranslations(uiData, lang);
+  applyChromeTranslations(uiData, profileData, lang);
   const params = new URLSearchParams(window.location.search);
   const slug = params.get("post");
 
@@ -307,6 +326,7 @@ async function renderBlog(lang) {
 async function init() {
   initThemeToggle();
   initLangToggle();
+  initKayseriClock();
 
   try {
     [uiData, profileData, postsData] = await Promise.all([

@@ -2,6 +2,7 @@ import {
   loadJSON,
   initThemeToggle,
   initLangToggle,
+  initKayseriClock,
   getLang,
   onLangChange,
   pickLang,
@@ -15,55 +16,59 @@ let projectsData = [];
 
 function renderProjectIndex(container, lang) {
   const ui = pickLang(uiData, lang);
-  document.title = `${ui.sections.projects} — ${profileData.name}`;
+  document.title = `${ui.nav.projects} — ${profileData.name}`;
 
   container.replaceChildren(
     createEl("a", {
-      className: "back-link",
+      className: "back-pill",
       href: "index.html",
       text: `← ${ui.labels.backHome}`
     }),
-    createEl("h1", {
-      id: "main-content",
-      tabindex: "-1",
-      className: "article-title",
-      text: ui.sections.projects
-    }),
-    createEl("p", {
-      className: "article-lead",
-      text: ui.sections.projectsLead
-    }),
+    createEl(
+      "h1",
+      { id: "main-content", tabindex: "-1", className: "display-h2" },
+      createEl("span", { text: `${ui.sections.projectsStrong} ` }),
+      createEl("span", { className: "display-muted", text: ui.sections.projectsMuted })
+    ),
+    createEl("p", { className: "section-sub", text: ui.sections.projectsLead }),
     createEl(
       "div",
-      { className: "project-list", style: "margin-top: 2rem;" },
+      { className: "projects-bento", style: "margin-top: 1.75rem;" },
       ...projectsData.map((project) => {
         const p = pickLang(project, lang);
         return createEl(
           "a",
           {
-            className: "project-row",
+            className: "bento-tile project-bento-item",
             href: `project.html?id=${encodeURIComponent(project.id)}`
           },
           createEl(
             "div",
-            {},
+            { className: "bento-stage" },
             createEl(
               "div",
-              { className: "project-row-head" },
-              createEl("h2", { className: "project-row-title", text: p.title }),
-              createEl("span", { className: "project-row-cat", text: p.category })
+              {},
+              createEl(
+                "div",
+                { className: "project-card-top" },
+                createEl("span", { className: "sticker", text: p.category }),
+                createEl("span", { className: "project-card-year", text: project.year })
+              ),
+              createEl("h2", { className: "project-card-title", text: p.title }),
+              createEl("p", { className: "project-card-summary", text: p.summary })
             ),
-            createEl("p", { className: "project-row-summary", text: p.summary })
-          ),
-          createEl(
-            "div",
-            { className: "project-row-meta" },
-            createEl("span", { text: project.year }),
-            createEl("span", {
-              className: "project-row-arrow",
-              "aria-hidden": "true",
-              text: "→"
-            })
+            createEl(
+              "div",
+              { className: "project-card-foot" },
+              createEl(
+                "div",
+                { className: "chip-row" },
+                ...(project.stack || []).slice(0, 4).map((tech) =>
+                  createEl("span", { className: "chip", text: tech })
+                )
+              ),
+              createEl("span", { className: "card-cta-arrow", text: `${ui.labels.readCaseStudy} →` })
+            )
           )
         );
       })
@@ -75,7 +80,7 @@ function renderProjectDetail(lang) {
   const container = document.getElementById("projectRoot");
   if (!container) return;
 
-  applyChromeTranslations(uiData, lang);
+  applyChromeTranslations(uiData, profileData, lang);
   const ui = pickLang(uiData, lang);
   const labels = ui.labels.project;
 
@@ -92,25 +97,33 @@ function renderProjectDetail(lang) {
     document.title = `${ui.labels.notFoundTitle} — ${profileData.name}`;
     container.replaceChildren(
       createEl("a", {
-        className: "back-link",
+        className: "back-pill",
         href: "index.html#projects",
         text: `← ${ui.labels.backHome}`
       }),
-      createEl("h1", {
-        id: "main-content",
-        tabindex: "-1",
-        className: "article-title",
-        text: ui.labels.notFoundTitle
-      }),
-      createEl("p", { className: "article-lead", text: ui.labels.notFoundDesc }),
       createEl(
-        "p",
-        { style: "margin-top: 1.5rem;" },
-        createEl("a", {
-          className: "section-more-link",
-          href: "project.html",
-          text: `${ui.labels.backToProjects} →`
-        })
+        "div",
+        { className: "bento-tile" },
+        createEl(
+          "div",
+          { className: "bento-stage" },
+          createEl("h1", {
+            id: "main-content",
+            tabindex: "-1",
+            className: "article-title",
+            text: ui.labels.notFoundTitle
+          }),
+          createEl("p", { className: "article-lead", text: ui.labels.notFoundDesc }),
+          createEl(
+            "p",
+            { style: "margin-top: 1.5rem;" },
+            createEl("a", {
+              className: "tactile-btn",
+              href: "project.html",
+              text: `${ui.labels.backToProjects} →`
+            })
+          )
+        )
       )
     );
     return;
@@ -128,41 +141,35 @@ function renderProjectDetail(lang) {
   const externalLinks = [];
   if (project.github) {
     externalLinks.push(
-      createEl(
-        "li",
-        {},
-        createEl(
-          "a",
-          { href: project.github, target: "_blank", rel: "noopener noreferrer" },
-          "GitHub",
-          createEl("span", { className: "ext-arrow", "aria-hidden": "true", text: "↗" })
-        )
-      )
+      createEl("a", {
+        className: "tactile-btn",
+        href: project.github,
+        target: "_blank",
+        rel: "noopener noreferrer",
+        text: "GitHub ↗"
+      })
     );
   }
   if (project.demo) {
     externalLinks.push(
-      createEl(
-        "li",
-        {},
-        createEl(
-          "a",
-          { href: project.demo, target: "_blank", rel: "noopener noreferrer" },
-          "Demo",
-          createEl("span", { className: "ext-arrow", "aria-hidden": "true", text: "↗" })
-        )
-      )
+      createEl("a", {
+        className: "tactile-btn tactile-btn--primary",
+        href: project.demo,
+        target: "_blank",
+        rel: "noopener noreferrer",
+        text: "Demo ↗"
+      })
     );
   }
 
   const pager = createEl(
     "nav",
-    { className: "pager-nav", "aria-label": ui.sections.projects },
+    { className: "pager-nav", "aria-label": ui.nav.projects },
     prevProject
       ? createEl(
           "a",
           {
-            className: "pager-link",
+            className: "pager-card",
             href: `project.html?id=${encodeURIComponent(prevProject.id)}`
           },
           createEl("span", { className: "pager-label", text: `← ${ui.labels.previousProject}` }),
@@ -173,7 +180,7 @@ function renderProjectDetail(lang) {
       ? createEl(
           "a",
           {
-            className: "pager-link pager-link--next",
+            className: "pager-card pager-card--next",
             href: `project.html?id=${encodeURIComponent(nextProject.id)}`
           },
           createEl("span", { className: "pager-label", text: `${ui.labels.nextProject} →` }),
@@ -182,13 +189,12 @@ function renderProjectDetail(lang) {
       : createEl("div")
   );
 
-  const nodes = [
-    createEl("a", {
-      className: "back-link",
-      href: "index.html#projects",
-      text: `← ${ui.labels.backHome}`
-    }),
-    createEl("div", { className: "article-eyebrow", text: p.category }),
+  const stageChildren = [
+    createEl(
+      "div",
+      { className: "article-eyebrow" },
+      createEl("span", { className: "sticker sticker--blue", text: p.category })
+    ),
     createEl("h1", {
       id: "main-content",
       tabindex: "-1",
@@ -271,7 +277,11 @@ function renderProjectDetail(lang) {
       "section",
       { className: "case-section" },
       createEl("h2", { text: labels.stack }),
-      createEl("p", { className: "stack-inline", text: (project.stack || []).join(" · ") })
+      createEl(
+        "div",
+        { className: "chip-row" },
+        ...(project.stack || []).map((tech) => createEl("span", { className: "chip", text: tech }))
+      )
     ),
 
     externalLinks.length > 0
@@ -279,19 +289,26 @@ function renderProjectDetail(lang) {
           "section",
           { className: "case-section" },
           createEl("h2", { text: labels.links }),
-          createEl("ul", { className: "inline-links" }, ...externalLinks)
+          createEl("div", { className: "filter-bar" }, ...externalLinks)
         )
-      : null,
-
-    pager
+      : null
   ].filter(Boolean);
 
-  container.replaceChildren(...nodes);
+  container.replaceChildren(
+    createEl("a", {
+      className: "back-pill",
+      href: "index.html#projects",
+      text: `← ${ui.labels.backHome}`
+    }),
+    createEl("div", { className: "bento-tile" }, createEl("div", { className: "bento-stage" }, ...stageChildren)),
+    pager
+  );
 }
 
 async function init() {
   initThemeToggle();
   initLangToggle();
+  initKayseriClock();
 
   try {
     [uiData, profileData, projectsData] = await Promise.all([
